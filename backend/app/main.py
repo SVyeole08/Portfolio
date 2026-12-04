@@ -29,7 +29,10 @@ def level(count: int) -> int:
         return 3
     return 4
 
-
+@app.get("/")
+async def greet():
+    return "Backend Sarvadnya Portfolio"
+    
 @app.get("/api/health")
 async def health() -> dict[str, str]:
     return {"status": "ok"}
