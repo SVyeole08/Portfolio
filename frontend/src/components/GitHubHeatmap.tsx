@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const API = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/+$/, "");
 const USERNAME = "SVyeole08";
 type Day = { date: string; count: number; level: number };
 type ContributionResponse = { total: number; days: Day[]; source: "github" | "error"; message?: string };
@@ -90,8 +90,8 @@ export function GitHubHeatmap() {
         <a href="https://github.com/SVyeole08" target="_blank" rel="noreferrer" className="text-xs text-slate-400 hover:text-[var(--accent)]">github.com/SVyeole08 ↗</a>
       </div>
 
-      <div className="mt-5 overflow-x-auto pb-1">
-        <div className="flex min-w-[760px] gap-1.5">
+      <div className="theme-scroll mt-5 overflow-x-auto pb-1">
+        <div className="flex w-max gap-1.5">
           {weeks.map((week, wi) => (
             <div key={wi} className="flex flex-col gap-1.5">
               {week.map(day => (

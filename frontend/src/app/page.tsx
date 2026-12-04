@@ -25,7 +25,7 @@ export default function Home() {
               <span className="inline-flex items-center gap-1.5"><MapPin size={14} /> {siteConfig.location}</span>
             </div>
 
-            <div className="mt-10 grid items-center gap-10 md:grid-cols-[1fr_250px] lg:grid-cols-[1fr_290px] lg:gap-12">
+            <div className="mt-10 grid items-center gap-10 md:grid-cols-[1fr_280px] lg:grid-cols-[1fr_340px] lg:gap-14">
               <div className="min-w-0">
                 <p className="eyebrow">Statistics · Data · AI/ML</p>
                 <h1 className="mt-4 text-5xl font-semibold leading-[.98] tracking-[-.045em] sm:text-6xl lg:text-[4.5rem]">
@@ -48,14 +48,14 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="mx-auto w-full max-w-[260px] md:mx-0 md:max-w-none">
+              <div className="mx-auto w-full max-w-[280px] md:mx-0 md:max-w-none">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 bg-[var(--surface)] shadow-2xl shadow-black/40">
                   <Image
                     src={siteConfig.profileImage}
                     alt={siteConfig.name}
                     fill
                     priority
-                    sizes="(max-width: 768px) 260px, (max-width: 1024px) 250px, 290px"
+                    sizes="(max-width: 768px) 280px, (max-width: 1024px) 280px, 340px"
                     className="object-cover object-[center_52%]"
                   />
                   <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10" />
@@ -67,7 +67,7 @@ export default function Home() {
       </section>
 
       <section id="about" className="section">
-        <div className="container-page grid gap-8 md:grid-cols-[220px_1fr] md:gap-14">
+        <div className="container-page grid gap-8 md:grid-cols-[240px_1fr] md:gap-14">
           <Reveal><p className="eyebrow">01 / About</p></Reveal>
           <Reveal delay={.06} className="max-w-3xl space-y-4 text-[1.05rem] leading-7 text-slate-400">
             {about.paragraphs.map((p) => <p key={p}>{p}</p>)}
@@ -77,7 +77,7 @@ export default function Home() {
       </section>
 
       <section className="section">
-        <div className="container-page grid gap-8 md:grid-cols-[220px_1fr] md:gap-14">
+        <div className="container-page grid gap-8 md:grid-cols-[240px_1fr] md:gap-14">
           <Reveal><p className="eyebrow">02 / Education</p></Reveal>
           <Reveal delay={.06}>
             <div className="border-y border-white/10 py-5">
@@ -97,7 +97,7 @@ export default function Home() {
       </section>
 
       <section id="skills" className="section">
-        <div className="container-page grid gap-8 md:grid-cols-[220px_1fr] md:gap-14">
+        <div className="container-page grid gap-8 md:grid-cols-[240px_1fr] md:gap-14">
           <Reveal><p className="eyebrow">03 / Skills</p></Reveal>
           <div className="divide-y divide-white/[.08] border-y border-white/[.08]">
             {skills.map((group, i) => (
@@ -114,7 +114,7 @@ export default function Home() {
 
       <section id="projects" className="section">
         <div className="container-page">
-          <Reveal className="grid gap-4 md:grid-cols-[220px_1fr] md:gap-14">
+          <Reveal className="grid gap-4 md:grid-cols-[240px_1fr] md:gap-14">
             <p className="eyebrow">04 / Projects</p>
             <div>
               <h2 className="text-3xl font-semibold tracking-tight">Selected work.</h2>
@@ -129,7 +129,7 @@ export default function Home() {
 
       <section id="github" className="section">
         <div className="container-page">
-          <Reveal className="grid gap-4 md:grid-cols-[220px_1fr] md:gap-14">
+          <Reveal className="grid gap-4 md:grid-cols-[240px_1fr] md:gap-14">
             <p className="eyebrow">05 / GitHub</p>
             <div>
               <h2 className="text-3xl font-semibold tracking-tight">Code in public.</h2>
@@ -141,7 +141,7 @@ export default function Home() {
       </section>
 
       <section id="learning" className="section">
-        <div className="container-page grid gap-8 md:grid-cols-[220px_1fr] md:gap-14">
+        <div className="container-page grid gap-8 md:grid-cols-[240px_1fr] md:gap-14">
           <Reveal><p className="eyebrow">06 / Learning now</p></Reveal>
           <div className="divide-y divide-white/[.08] border-y border-white/[.08]">
             {learningNow.map((item, i) => (
@@ -155,7 +155,7 @@ export default function Home() {
       </section>
 
       <section id="contact" className="section">
-        <div className="container-page grid gap-8 md:grid-cols-[220px_1fr] md:gap-14">
+        <div className="container-page grid gap-8 md:grid-cols-[240px_1fr] md:gap-14">
           <Reveal><p className="eyebrow">07 / Contact</p></Reveal>
           <Reveal delay={.06}>
             <div className="border-t border-white/10 pt-6">

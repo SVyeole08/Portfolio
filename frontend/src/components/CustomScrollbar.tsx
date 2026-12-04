@@ -1,0 +1,128 @@
+"use client";
+
+import { useLenis } from "lenis/react";
+import { useCallback, useEffect, useRef, useState } from "react";
+
+const VIEWPORT_PADDING = 10;
+const MIN_THUMB_HEIGHT = 44;
+
+export function CustomScrollbar() {
+  const lenis = useLenis();
+  const thumbRef = useRef<HTMLDivElement>(null);
+  const metricsRef = useRef({ limit: 0, maxTravel: 0 });
+  const dragRef = useRef<{ active: boolean; startY: number; startScroll: number }>({
+    active: false,
+    startY: 0,
+    startScroll: 0,
+  });
+  const scrollTimerRef = useRef<number | null>(null);
+  const [active, setActive] = useState(false);
+
+  const syncThumb = useCallback(
+    (scrollPos?: number) => {
+      const thumb = thumbRef.current;
+      if (!thumb) return;
+
+      const vh = window.innerHeight;
+      const scrollHeight = document.documentElement.scrollHeight;
+      const limit = Math.max(0, scrollHeight - vh);
+
+      if (limit <= 0) {
+        metricsRef.current = { limit: 0, maxTravel: 0 };
+        thumb.style.opacity = "0";
+        thumb.style.pointerEvents = "none";
+        return;
+      }
+
+      const trackHeight = Math.max(MIN_THUMB_HEIGHT, vh - VIEWPORT_PADDING * 2);
+      const thumbHeight = Math.max(MIN_THUMB_HEIGHT, (vh / scrollHeight) * trackHeight);
+      const maxTravel = Math.max(0, trackHeight - thumbHeight);
+      const currentScroll = scrollPos ?? lenis?.scroll ?? window.scrollY;
+      const progress = Math.min(1, Math.max(0, currentScroll / limit));
+      const y = VIEWPORT_PADDING + progress * maxTravel;
+
+      metricsRef.current = { limit, maxTravel };
+      thumb.style.opacity = "1";
+      thumb.style.pointerEvents = "auto";
+      thumb.style.height = `${thumbHeight}px`;
+      thumb.style.transform = `translate3d(0, ${y}px, 0)`;
+    },
+    [lenis],
+  );
+
+  useLenis(
+    (instance) => {
+      syncThumb(instance.scroll);
+      setActive(true);
+      if (scrollTimerRef.current) window.clearTimeout(scrollTimerRef.current);
+      scrollTimerRef.current = window.setTimeout(() => {
+        if (!dragRef.current.active) setActive(false);
+      }, 600);
+    },
+    [syncThumb],
+  );
+
+  useEffect(() => {
+    syncThumb();
+    const ro = new ResizeObserver(() => syncThumb());
+    ro.observe(document.documentElement);
+    window.addEventListener("resize", () => syncThumb());
+
+    return () => {
+      ro.disconnect();
+      if (scrollTimerRef.current) window.clearTimeout(scrollTimerRef.current);
+    };
+  }, [syncThumb]);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!lenis) return;
+    e.preventDefault();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    dragRef.current = {
+      active: true,
+      startY: e.clientY,
+      startScroll: lenis.scroll,
+    };
+    setActive(true);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragRef.current.active || !lenis) return;
+    const { limit, maxTravel } = metricsRef.current;
+    if (maxTravel <= 0 || limit <= 0) return;
+    const deltaY = e.clientY - dragRef.current.startY;
+    const nextScroll = dragRef.current.startScroll + (deltaY / maxTravel) * limit;
+    lenis.scrollTo(Math.min(limit, Math.max(0, nextScroll)), { immediate: true });
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragRef.current.active) return;
+    dragRef.current.active = false;
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+    setActive(false);
+  };
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-y-0 right-1.5 z-[60] hidden w-3 md:block"
+    >
+      <div
+        ref={thumbRef}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        className={`ml-auto rounded-full transition-[width,background-color,box-shadow] duration-150 cursor-grab active:cursor-grabbing ${
+          active
+            ? "w-[7px] bg-[var(--accent)] shadow-[0_0_12px_rgba(184,243,107,0.35)]"
+            : "w-[5px] bg-[var(--accent)]/45 hover:w-[7px] hover:bg-[var(--accent)] hover:shadow-[0_0_12px_rgba(184,243,107,0.3)]"
+        }`}
+        style={{ opacity: 0 }}
+      />
+    </div>
+  );
+}
+

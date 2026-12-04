@@ -8,7 +8,7 @@ from .config import settings
 
 app = FastAPI(title="Sarvadnya Portfolio", version="1.1.0")
 
-origins = [x.strip() for x in settings.cors_origins.split(",") if x.strip()]
+origins = [x.strip().rstrip("/") for x in settings.cors_origins.split(",") if x.strip().rstrip("/")]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
