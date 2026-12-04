@@ -1,4 +1,4 @@
-# Sarvadnya Yeole — Portfolio
+# Sarvadnya Yeole : Portfolio
 
 A modular full-stack developer portfolio built with **Next.js, TypeScript, and Tailwind CSS** on the frontend, paired with a **FastAPI** backend that proxies GitHub GraphQL and REST requests so API tokens stay server-side.
 
@@ -53,17 +53,17 @@ Portfolio/
 
 Copy `backend/.env.example` to `backend/.env`:
 
-| Variable | Description | Default |
-| --- | --- | --- |
-| `GITHUB_TOKEN` | GitHub personal access token used for GraphQL contribution queries | `""` |
-| `CORS_ORIGINS` | Comma-separated list of allowed frontend origins | `http://localhost:3000` |
+| Variable       | Description                                                        | Default                 |
+| -------------- | ------------------------------------------------------------------ | ----------------------- |
+| `GITHUB_TOKEN` | GitHub personal access token used for GraphQL contribution queries | `""`                    |
+| `CORS_ORIGINS` | Comma-separated list of allowed frontend origins                   | `http://localhost:3000` |
 
 ### Frontend (`frontend/.env.local`)
 
 Copy `frontend/.env.example` to `frontend/.env.local`:
 
-| Variable | Description | Default |
-| --- | --- | --- |
+| Variable              | Description                     | Default                 |
+| --------------------- | ------------------------------- | ----------------------- |
 | `NEXT_PUBLIC_API_URL` | Base URL of the FastAPI backend | `http://localhost:8000` |
 
 > **Note:** If `GITHUB_TOKEN` is omitted or the backend is offline, the rest of the portfolio still works normally and the GitHub heatmap section displays an unavailable notice rather than fabricated data.
@@ -75,12 +75,15 @@ Copy `frontend/.env.example` to `frontend/.env.local`:
 ### Option 1: Docker Compose (Recommended)
 
 1. Ensure `backend/.env` exists (Docker Compose loads it via `env_file`):
+
    ```bash
    cp backend/.env.example backend/.env
    ```
+
    Add your `GITHUB_TOKEN` in `backend/.env` if you want live GitHub contribution data.
 
 2. Build and start both services:
+
    ```bash
    docker compose up --build
    ```
@@ -98,6 +101,7 @@ Run the **backend** and **frontend** in separate terminals.
 #### 1. Backend (FastAPI)
 
 **Linux / macOS:**
+
 ```bash
 cd backend
 python3 -m venv .venv
@@ -108,6 +112,7 @@ uvicorn app.main:app --reload --port 8000
 ```
 
 **Windows (PowerShell):**
+
 ```powershell
 cd backend
 python -m venv .venv
@@ -120,6 +125,7 @@ uvicorn app.main:app --reload --port 8000
 #### 2. Frontend (Next.js)
 
 **Linux / macOS:**
+
 ```bash
 cd frontend
 npm install
@@ -128,6 +134,7 @@ npm run dev
 ```
 
 **Windows (PowerShell):**
+
 ```powershell
 cd frontend
 npm install
@@ -143,16 +150,16 @@ Open `http://localhost:3000` in your browser.
 
 ### Frontend Scripts (`frontend/`)
 
-- `npm run dev` — Start the Next.js development server
-- `npm run build` — Build the production bundle
-- `npm run start` — Start the production server
-- `npm run lint` — Run Next.js linting
+- `npm run dev` : Start the Next.js development server
+- `npm run build` : Build the production bundle
+- `npm run start` : Start the production server
+- `npm run lint` : Run Next.js linting
 
 ### Backend Endpoints (`backend/`)
 
-- `GET /api/health` — Health check (`{"status": "ok"}`)
-- `GET /api/github/repos?username=SVyeole08&limit=4` — Fetch recently updated public repositories (`limit` 1–10)
-- `GET /api/github/contributions?username=SVyeole08` — Fetch the 1-year contribution calendar via GitHub GraphQL (requires `GITHUB_TOKEN`)
+- `GET /api/health` : Health check (`{"status": "ok"}`)
+- `GET /api/github/repos?username=SVyeole08&limit=4` : Fetch recently updated public repositories (`limit` 1–10)
+- `GET /api/github/contributions?username=SVyeole08` : Fetch the 1-year contribution calendar via GitHub GraphQL (requires `GITHUB_TOKEN`)
 
 ---
 
