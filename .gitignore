@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.env
+.env.example
+.env.local
+.venv/
+__pycache__/
+*.pyc
+backend/src/db/app.sqlite3
+db.sqlite3
