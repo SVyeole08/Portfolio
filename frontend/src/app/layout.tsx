@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { SmoothScroll } from "../components/SmoothScroll";
+import { TokenDecoderLoader } from "../components/TokenDecoderLoader";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -15,7 +16,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
-        <SmoothScroll>{children}</SmoothScroll>
+        <TokenDecoderLoader onlyOncePerSession={true}>
+          <SmoothScroll>{children}</SmoothScroll>
+        </TokenDecoderLoader>
       </body>
     </html>
   );
