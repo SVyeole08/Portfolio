@@ -1,0 +1,121 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { Download, ExternalLink, FileText, X } from "lucide-react";
+
+type ResumePreviewProps = {
+  resumePath: string;
+  fileName: string;
+};
+
+export function ResumePreview({ resumePath, fileName }: ResumePreviewProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
+
+    document.documentElement.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.documentElement.style.overflow = "";
+    };
+  }, [open]);
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-haspopup="dialog"
+        className="inline-flex items-center gap-2 rounded-full border border-white/10 px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:border-white/20 hover:bg-white/[.03]"
+      >
+        <FileText size={15} /> Resume
+      </button>
+
+      <dialog
+        ref={dialogRef}
+        onClose={() => setOpen(false)}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) setOpen(false);
+        }}
+        aria-labelledby="resume-preview-title"
+        data-lenis-prevent
+        className="m-auto h-[min(92vh,1000px)] w-[min(92vw,900px)] max-w-none overflow-hidden rounded-2xl border border-white/10 bg-[var(--surface)] p-0 text-[var(--foreground)] shadow-2xl shadow-black/60 backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+      >
+        {open && (
+          <div className="flex h-full flex-col">
+            <header className="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-3 sm:px-5">
+              <h2
+                id="resume-preview-title"
+                className="truncate text-sm font-medium text-slate-200"
+              >
+                Resume preview
+              </h2>
+              <div className="flex items-center gap-2">
+                <a
+                  href={resumePath}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hidden items-center gap-1.5 rounded-full border border-white/10 px-3.5 py-1.5 text-xs font-medium text-slate-300 transition hover:border-white/20 hover:bg-white/[.03] sm:inline-flex"
+                >
+                  <ExternalLink size={13} /> Open in new tab
+                </a>
+                <a
+                  href={resumePath}
+                  download={fileName}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-black transition hover:brightness-95"
+                >
+                  <Download size={13} /> Download
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="Close resume preview"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-400 transition hover:bg-white/[.06] hover:text-slate-100"
+                >
+                  <X size={16} />
+                </button>
+              </div>
+            </header>
+
+            <div className="relative flex-1 bg-[var(--background)]">
+              <object
+                data={`${resumePath}#view=FitH`}
+                type="application/pdf"
+                aria-label="Resume PDF"
+                className="h-full w-full"
+              >
+                <div className="flex h-full flex-col items-center justify-center gap-4 px-6 text-center">
+                  <p className="max-w-sm text-sm leading-6 text-slate-400">
+                    Your browser can&apos;t display the PDF inline. Open it in a
+                    new tab or download it instead.
+                  </p>
+                  <div className="flex flex-wrap justify-center gap-3">
+                    <a
+                      href={resumePath}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm text-slate-200 hover:bg-white/[.03]"
+                    >
+                      <ExternalLink size={14} /> Open
+                    </a>
+                    <a
+                      href={resumePath}
+                      download={fileName}
+                      className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-black"
+                    >
+                      <Download size={14} /> Download
+                    </a>
+                  </div>
+                </div>
+              </object>
+            </div>
+          </div>
+        )}
+      </dialog>
+    </>
+  );
+}
