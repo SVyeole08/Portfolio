@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 const API = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/+$/, "");
 const USERNAME = "SVyeole08";
@@ -69,6 +69,12 @@ export function GitHubHeatmap() {
   }, []);
 
   const weeks = useMemo(() => normalizeWeeks(data?.days || []), [data?.days]);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (el) el.scrollLeft = el.scrollWidth;
+  }, [weeks]);
 
   if (loading) {
     return <div className="border-y border-white/[.08] py-6"><p className="text-sm text-slate-500 github-loading">Loading GitHub contribution activity…</p></div>;
@@ -90,7 +96,7 @@ export function GitHubHeatmap() {
         <a href="https://github.com/SVyeole08" target="_blank" rel="noreferrer" className="text-xs text-slate-400 hover:text-[var(--accent)]">github.com/SVyeole08 ↗</a>
       </div>
 
-      <div className="theme-scroll mt-5 overflow-x-auto pb-1">
+      <div ref={scrollRef} className="theme-scroll mt-5 overflow-x-auto overscroll-x-contain pb-1">
         <div className="flex w-max gap-1.5">
           {weeks.map((week, wi) => (
             <div key={wi} className="flex flex-col gap-1.5">

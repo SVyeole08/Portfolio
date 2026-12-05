@@ -21,7 +21,7 @@ export default function Home() {
       <Navbar />
 
       <section className="relative overflow-hidden pt-16">
-        <div className="container-page py-24 sm:py-28">
+        <div className="container-page py-14 sm:py-20 lg:py-28">
           <Reveal>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-500">
               <span className="inline-flex items-center gap-2 text-slate-300">
@@ -33,14 +33,14 @@ export default function Home() {
               </span>
             </div>
 
-            <div className="mt-10 grid items-center gap-10 md:grid-cols-[1fr_280px] lg:grid-cols-[1fr_340px] lg:gap-14">
+            <div className="mt-8 grid items-center gap-10 sm:mt-10 md:grid-cols-[1fr_240px] lg:grid-cols-[1fr_340px] lg:gap-14">
               <div className="min-w-0">
                 <p className="eyebrow">Statistics · Data · AI/ML</p>
-                <h1 className="mt-4 text-5xl font-semibold leading-[.98] tracking-[-.045em] sm:text-6xl lg:text-[4.5rem]">
+                <h1 className="mt-4 text-[clamp(2.5rem,12vw,3.75rem)] font-semibold leading-[.98] tracking-[-.045em] lg:text-[4.5rem]">
                   {siteConfig.name}
                   <span className="text-[var(--accent)]">.</span>
                 </h1>
-                <p className="mt-5 max-w-2xl text-xl leading-8 text-slate-300 sm:text-2xl">
+                <p className="mt-5 max-w-2xl text-lg leading-7 text-slate-300 sm:text-2xl sm:leading-8">
                   {siteConfig.role}
                 </p>
                 <p className="mt-4 max-w-2xl text-base leading-7 text-slate-500 sm:text-lg">
@@ -50,28 +50,28 @@ export default function Home() {
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   <a
                     href="#projects"
-                    className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-black transition hover:brightness-95"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-full sm:flex-none bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-black transition hover:brightness-95"
                   >
                     View projects
                   </a>
                   <a
                     href={siteConfig.resumePath}
                     download="Sarvadnya_Yeole_Resume.pdf"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/10 px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:border-white/20 hover:bg-white/[.03]"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-full sm:flex-none border border-white/10 px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:border-white/20 hover:bg-white/[.03]"
                   >
                     <Download size={15} /> Resume
                   </a>
                 </div>
               </div>
 
-              <div className="mx-auto w-full max-w-[280px] md:mx-0 md:max-w-none">
+              <div className="order-first mx-auto w-full max-w-[220px] sm:max-w-[260px] md:order-none md:mx-0 md:max-w-none">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 bg-[var(--surface)] shadow-2xl shadow-black/40">
                   <Image
                     src={siteConfig.profileImage}
                     alt={siteConfig.name}
                     fill
                     priority
-                    sizes="(max-width: 768px) 280px, (max-width: 1024px) 280px, 340px"
+                    sizes="(max-width: 640px) 220px, (max-width: 1024px) 260px, 340px"
                     className="object-cover object-[center_52%]"
                   />
                   <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10" />
@@ -231,7 +231,7 @@ export default function Home() {
           </Reveal>
           <Reveal delay={0.06}>
             <div className="border-t border-white/10 pt-6">
-              <h2 className="max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
+              <h2 className="max-w-2xl text-2xl font-semibold tracking-tight sm:text-4xl">
                 Have an opportunity or project worth discussing?
               </h2>
               <p className="mt-3 max-w-xl text-sm leading-6 text-slate-500">
@@ -240,7 +240,7 @@ export default function Home() {
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black sm:flex-none"
                 >
                   <Mail size={15} /> Email me
                 </a>
@@ -248,7 +248,7 @@ export default function Home() {
                   href={siteConfig.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-full border border-white/10 px-5 py-2.5 text-sm text-slate-200 hover:bg-white/[.03]"
+                  className="inline-flex flex-1 items-center justify-center rounded-full border sm:flex-none border-white/10 px-5 py-2.5 text-sm text-slate-200 hover:bg-white/[.03]"
                 >
                   LinkedIn
                 </a>

@@ -107,7 +107,7 @@ export function CustomScrollbar() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-y-0 right-1.5 z-[60] hidden w-3 md:block"
+      className="custom-scrollbar pointer-events-none fixed inset-y-0 right-1.5 z-[60] hidden w-3 md:block"
     >
       <div
         ref={thumbRef}

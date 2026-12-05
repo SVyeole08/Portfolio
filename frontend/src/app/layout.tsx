@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { BOOT_LOADER_CSS, BOOT_LOADER_SCRIPT } from "../components/bootLoader";
 import { SmoothScroll } from "../components/SmoothScroll";
@@ -12,6 +12,13 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 export const metadata: Metadata = {
   title: "Sarvadnya Yeole",
   description: "Portfolio of Sarvadnya Yeole — statistics, data science, machine learning and software development.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0a0b0d",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
