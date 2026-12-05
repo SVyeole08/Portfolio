@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { Download, Mail, MapPin } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import { Navbar } from "./Navbar";
+import { ResumePreview } from "./ResumePreview";
 import { Reveal } from "./Reveal";
 import { ProjectCard } from "./ProjectCard";
 import { GitHubHeatmap } from "./GitHubHeatmap";
@@ -54,13 +55,10 @@ export default function Home() {
                   >
                     View projects
                   </a>
-                  <a
-                    href={siteConfig.resumePath}
-                    download="Sarvadnya_Yeole_Resume.pdf"
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-full sm:flex-none border border-white/10 px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:border-white/20 hover:bg-white/[.03]"
-                  >
-                    <Download size={15} /> Resume
-                  </a>
+                  <ResumePreview
+                    resumePath={siteConfig.resumePath}
+                    fileName="Sarvadnya_Yeole_Resume.pdf"
+                  />
                 </div>
               </div>
 
