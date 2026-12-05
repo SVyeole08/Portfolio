@@ -22,6 +22,18 @@ function ScrollController() {
   useEffect(() => {
     if (!lenis) return;
 
+    const syncLoader = () => {
+      if (document.documentElement.dataset.loading === "true") lenis.stop();
+      else lenis.start();
+    };
+    syncLoader();
+
+    const observer = new MutationObserver(syncLoader);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-loading"],
+    });
+
     if (!didResetRef.current) {
       didResetRef.current = true;
       lenis.scrollTo(0, { immediate: true, force: true });
@@ -41,7 +53,10 @@ function ScrollController() {
     };
 
     document.addEventListener("click", handleAnchorClick);
-    return () => document.removeEventListener("click", handleAnchorClick);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("click", handleAnchorClick);
+    };
   }, [lenis]);
 
   return null;
