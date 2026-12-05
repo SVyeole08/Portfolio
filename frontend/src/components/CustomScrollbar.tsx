@@ -63,13 +63,20 @@ export function CustomScrollbar() {
   );
 
   useEffect(() => {
+    let frame = 0;
+    const scheduleSync = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => syncThumb());
+    };
     syncThumb();
-    const ro = new ResizeObserver(() => syncThumb());
+    const ro = new ResizeObserver(scheduleSync);
     ro.observe(document.documentElement);
-    window.addEventListener("resize", () => syncThumb());
+    window.addEventListener("resize", scheduleSync, { passive: true });
 
     return () => {
+      cancelAnimationFrame(frame);
       ro.disconnect();
+      window.removeEventListener("resize", scheduleSync);
       if (scrollTimerRef.current) window.clearTimeout(scrollTimerRef.current);
     };
   }, [syncThumb]);
@@ -107,7 +114,7 @@ export function CustomScrollbar() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-y-0 right-1.5 z-[60] hidden w-3 md:block"
+      className="pointer-events-none fixed inset-y-0 right-1.5 z-[60] hidden w-3 md:block [@media(pointer:coarse)]:hidden"
     >
       <div
         ref={thumbRef}

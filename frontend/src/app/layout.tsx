@@ -1,22 +1,45 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { BOOT_LOADER_CSS, BOOT_LOADER_SCRIPT } from "../components/bootLoader";
 import { SmoothScroll } from "../components/SmoothScroll";
 import { TokenDecoderLoader } from "../components/TokenDecoderLoader";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap", preload: false });
+
+const description =
+  "Portfolio of Sarvadnya Yeole — statistics, data science, machine learning and software development.";
 
 export const metadata: Metadata = {
   title: "Sarvadnya Yeole",
-  description: "Portfolio of Sarvadnya Yeole — statistics, data science, machine learning and software development.",
+  description,
+  applicationName: "Sarvadnya Yeole Portfolio",
+  authors: [{ name: "Sarvadnya Yeole" }],
+  keywords: ["Sarvadnya Yeole", "portfolio", "statistics", "data science", "machine learning", "software development"],
+  formatDetection: { telephone: false, email: false, address: false },
+  openGraph: {
+    type: "website",
+    title: "Sarvadnya Yeole",
+    description,
+    images: [{ url: "/profile.jpg", alt: "Portrait of Sarvadnya Yeole" }],
+  },
+  twitter: { card: "summary", title: "Sarvadnya Yeole", description, images: ["/profile.jpg"] },
+  robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  colorScheme: "dark",
+  themeColor: "#0a0b0d",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" style={{ background: "#0a0b0d" }} suppressHydrationWarning>
+    <html lang="en" className="bg-[#0a0b0d]" style={{ background: "#0a0b0d" }} suppressHydrationWarning>
       <head>
         <style dangerouslySetInnerHTML={{ __html: BOOT_LOADER_CSS }} />
         <script dangerouslySetInnerHTML={{ __html: BOOT_LOADER_SCRIPT }} />

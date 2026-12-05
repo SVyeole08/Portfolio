@@ -49,13 +49,24 @@ function ScrollController() {
       if (!section) return;
 
       e.preventDefault();
-      lenis.scrollTo(section, { offset: -64 });
+      const header = document.querySelector<HTMLElement>(".site-header");
+      const offset = -((header?.offsetHeight ?? 56) + 8);
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      lenis.scrollTo(section, { offset, immediate: reduceMotion });
     };
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotionPreference = () => {
+      lenis.options.smoothWheel = !reducedMotion.matches;
+    };
+    syncMotionPreference();
+    reducedMotion.addEventListener("change", syncMotionPreference);
 
     document.addEventListener("click", handleAnchorClick);
     return () => {
       observer.disconnect();
       document.removeEventListener("click", handleAnchorClick);
+      reducedMotion.removeEventListener("change", syncMotionPreference);
     };
   }, [lenis]);
 

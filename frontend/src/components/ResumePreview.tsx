@@ -30,7 +30,7 @@ export function ResumePreview({ resumePath, fileName }: ResumePreviewProps) {
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className="inline-flex items-center gap-2 rounded-full border border-white/10 px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:border-white/20 hover:bg-white/[.03]"
+        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:border-white/20 hover:bg-white/[.03]"
       >
         <FileText size={15} /> Resume
       </button>
@@ -43,11 +43,11 @@ export function ResumePreview({ resumePath, fileName }: ResumePreviewProps) {
         }}
         aria-labelledby="resume-preview-title"
         data-lenis-prevent
-        className="m-auto h-[min(92vh,1000px)] w-[min(92vw,900px)] max-w-none overflow-hidden rounded-2xl border border-white/10 bg-[var(--surface)] p-0 text-[var(--foreground)] shadow-2xl shadow-black/60 backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+        className="m-0 h-[100dvh] max-h-none w-screen max-w-none overflow-hidden border-white/10 sm:m-auto sm:h-[min(92dvh,1000px)] sm:w-[min(92vw,900px)] sm:rounded-2xl sm:border bg-[var(--surface)] p-0 text-[var(--foreground)] shadow-2xl shadow-black/60 backdrop:bg-black/70 backdrop:backdrop-blur-sm"
       >
         {open && (
           <div className="flex h-full flex-col">
-            <header className="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-3 sm:px-5">
+            <header className="flex items-center justify-between gap-3 border-b border-white/10 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-5 sm:pt-3">
               <h2
                 id="resume-preview-title"
                 className="truncate text-sm font-medium text-slate-200"
@@ -59,14 +59,16 @@ export function ResumePreview({ resumePath, fileName }: ResumePreviewProps) {
                   href={resumePath}
                   target="_blank"
                   rel="noreferrer"
-                  className="hidden items-center gap-1.5 rounded-full border border-white/10 px-3.5 py-1.5 text-xs font-medium text-slate-300 transition hover:border-white/20 hover:bg-white/[.03] sm:inline-flex"
+                  aria-label="Open resume in new tab"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/10 px-3 text-xs font-medium text-slate-300 transition hover:border-white/20 hover:bg-white/[.03] sm:px-3.5"
                 >
-                  <ExternalLink size={13} /> Open in new tab
+                  <ExternalLink size={13} aria-hidden="true" />
+                  <span className="hidden sm:inline">Open in new tab</span>
                 </a>
                 <a
                   href={resumePath}
                   download={fileName}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-black transition hover:brightness-95"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--accent)] px-3.5 text-xs font-semibold text-black transition hover:brightness-95"
                 >
                   <Download size={13} /> Download
                 </a>
@@ -74,7 +76,7 @@ export function ResumePreview({ resumePath, fileName }: ResumePreviewProps) {
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Close resume preview"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-400 transition hover:bg-white/[.06] hover:text-slate-100"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-400 transition hover:bg-white/[.06] hover:text-slate-100"
                 >
                   <X size={16} />
                 </button>
