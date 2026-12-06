@@ -10,17 +10,6 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <main className="flex min-h-screen min-h-[100dvh] flex-col overflow-hidden bg-[var(--background)] text-[var(--foreground)]">
-      {/* Background */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-0"
-      >
-        <div className="absolute inset-0 opacity-[0.035] [background-image:linear-gradient(rgba(255,255,255,0.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.5)_1px,transparent_1px)] [background-size:64px_64px]" />
-
-        <div className="absolute left-1/2 top-1/2 h-[450px] w-[450px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF5B5B] opacity-[0.035] blur-[130px]" />
-      </div>
-
-      {/* Header */}
       <header className="relative z-10">
         <div className="container-page flex items-center justify-between py-5 sm:py-6">
           <a
@@ -36,11 +25,8 @@ export default function NotFound() {
           </span>
         </div>
       </header>
-
-      {/* Main */}
       <section className="relative z-10 flex flex-1 items-center">
         <div className="container-page py-12 sm:py-20 lg:py-28">
-          {/* Status */}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-500">
             <span className="inline-flex items-center gap-2 text-[#FF5B5B]">
               <span className="h-2 w-2 rounded-full bg-[#FF5B5B] shadow-[0_0_12px_#FF5B5B]" />
@@ -57,9 +43,7 @@ export default function NotFound() {
             </span>
           </div>
 
-          {/* Hero layout — matching homepage */}
           <div className="mt-8 grid items-center gap-10 sm:mt-10 md:grid-cols-[1fr_minmax(220px,280px)] lg:grid-cols-[1fr_340px] lg:gap-14">
-            {/* Left content */}
             <div className="min-w-0">
               <h1 className="hero-title break-words text-balance font-semibold leading-[.98] tracking-[-.045em]">
                 Well, this is an
@@ -74,7 +58,6 @@ export default function NotFound() {
                 looking for might have moved or never existed.
               </p>
 
-              {/* Button */}
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href="/"
@@ -86,7 +69,6 @@ export default function NotFound() {
               </div>
             </div>
 
-            {/* Right visual */}
             <div
               aria-hidden="true"
               className="relative select-none py-4 md:py-0"
@@ -101,7 +83,6 @@ export default function NotFound() {
             </div>
           </div>
 
-          {/* Technical details */}
           <div className="mt-12 border-t border-white/10 pt-5 sm:mt-16 lg:mt-20">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] tracking-wider text-slate-500 sm:text-xs">
@@ -114,7 +95,6 @@ export default function NotFound() {
         </div>
       </section>
 
-      {/* Footer */}
       <footer className="site-footer relative z-10 border-t border-white/[.08] py-7">
         <div className="container-page flex flex-col justify-between gap-2 text-xs text-slate-500 sm:flex-row">
           <span>© {new Date().getFullYear()} Sarvadnya Yeole</span>
