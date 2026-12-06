@@ -239,15 +239,16 @@ export default function Home() {
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--foreground)] px-5 py-2.5 text-sm font-semibold text-black"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--foreground)] text-sm font-semibold text-black sm:w-auto sm:gap-2 sm:px-5"
                 >
-                  <Mail size={15} aria-hidden="true" /> Email
+                  <Mail size={15} aria-hidden="true" />
+                  <span className="sr-only sm:not-sr-only">Email</span>
                 </a>
                 <a
                   href={siteConfig.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 px-5 py-2.5 text-sm text-slate-200 hover:bg-white/[.03]"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-sm text-slate-200 hover:bg-white/[.03] sm:w-auto sm:gap-2 sm:px-5"
                 >
                   <svg
                     aria-hidden="true"
@@ -256,13 +257,13 @@ export default function Home() {
                   >
                     <path d="M12 .297a12 12 0 0 0-3.797 23.4c.6.111.82-.261.82-.577v-2.234c-3.338.726-4.043-1.416-4.043-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.3-5.467-1.333-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23a11.5 11.5 0 0 1 6.006 0c2.291-1.552 3.297-1.23 3.297-1.23.655 1.652.243 2.873.12 3.176.77.84 1.235 1.91 1.235 3.221 0 4.61-2.807 5.628-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.216.694.825.576A12.001 12.001 0 0 0 12 .297" />
                   </svg>
-                  GitHub
+                  <span className="sr-only sm:not-sr-only">GitHub</span>
                 </a>
                 <a
                   href={siteConfig.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 px-5 py-2.5 text-sm text-slate-200 hover:bg-white/[.03]"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-sm text-slate-200 hover:bg-white/[.03] sm:w-auto sm:gap-2 sm:px-5"
                 >
                   <svg
                     aria-hidden="true"
@@ -271,13 +272,13 @@ export default function Home() {
                   >
                     <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
                   </svg>
-                  LinkedIn
+                  <span className="sr-only sm:not-sr-only">LinkedIn</span>
                 </a>
                 <a
                   href={siteConfig.x}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 px-5 py-2.5 text-sm text-slate-200 hover:bg-white/[.03]"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-sm text-slate-200 hover:bg-white/[.03] sm:w-auto sm:gap-2 sm:px-5"
                 >
                   <svg
                     aria-hidden="true"
@@ -286,7 +287,7 @@ export default function Home() {
                   >
                     <path d="M18.901 1.153h3.68l-8.04 9.19 9.46 12.504h-7.406l-5.8-7.584-6.64 7.584H.473l8.6-9.83L0 1.153h7.594l5.243 6.932zm-1.29 19.494h2.039L6.486 3.238H4.298z" />
                   </svg>
-                  Twitter/X
+                  <span className="sr-only sm:not-sr-only">Twitter/X</span>
                 </a>
               </div>
             </div>
@@ -295,11 +296,11 @@ export default function Home() {
       </section>
 
       <footer className="site-footer border-t border-white/[.08] py-7">
-        <div className="container-page flex flex-col justify-between gap-2 text-xs text-slate-500 sm:flex-row">
-          <span>
+        <div className="container-page flex items-center justify-between gap-2 text-[10px] text-slate-500 sm:text-xs">
+          <span className="whitespace-nowrap">
             © {new Date().getFullYear()} {siteConfig.name}
           </span>
-          <span>Statistics × Data × AI</span>
+          <span className="whitespace-nowrap">Statistics × Data × AI</span>
         </div>
       </footer>
     </main>

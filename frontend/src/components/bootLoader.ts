@@ -1,5 +1,5 @@
 export const BOOT_LOADER_CSS = `
-html, body { background: #0a0b0d; }
+html, body { background: var(--background, #0a0b0d); }
 html.is-booting, html.is-booting body { overflow: hidden !important; height: 100%; }
 #boot-loader {
   position: fixed;
@@ -11,8 +11,8 @@ html.is-booting, html.is-booting body { overflow: hidden !important; height: 100
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: #0a0b0d;
-  color: #f4f5f2;
+  background: var(--background, #0a0b0d);
+  color: var(--foreground, #f4f5f2);
   padding: 0 20px;
   opacity: 1;
   transition: opacity 280ms linear;
@@ -26,7 +26,7 @@ html.is-booting, html.is-booting body { overflow: hidden !important; height: 100
   height: 340px;
   transform: translate(-50%, -50%);
   border-radius: 9999px;
-  background: rgba(184, 243, 107, 0.045);
+  background: var(--accent-soft, rgba(184, 243, 107, 0.045));
   filter: blur(100px);
   pointer-events: none;
 }
@@ -45,7 +45,7 @@ html.is-booting, html.is-booting body { overflow: hidden !important; height: 100
   font-weight: 500;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: #92979f;
+  color: var(--muted, #92979f);
 }
 #boot-loader .boot-name {
   min-height: 48px;
@@ -55,14 +55,14 @@ html.is-booting, html.is-booting body { overflow: hidden !important; height: 100
   font-size: 24px;
   font-weight: 600;
   letter-spacing: 0.12em;
-  color: #b8f36b;
+  color: var(--accent, #b8f36b);
 }
 @media (min-width: 640px) {
   #boot-loader .boot-name { font-size: 30px; }
 }
 #boot-loader .boot-caret {
   margin-left: 4px;
-  color: #f4f5f2;
+  color: var(--foreground, #f4f5f2);
   animation: boot-caret 1s steps(1) infinite;
 }
 @keyframes boot-caret { 50% { opacity: 0; } }
@@ -71,9 +71,9 @@ html.is-booting, html.is-booting body { overflow: hidden !important; height: 100
   font-size: 10px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #666c75;
+  color: var(--subtle, #666c75);
 }
-#boot-loader .boot-tags span { color: #b8f36b; padding: 0 6px; }
+#boot-loader .boot-tags span { color: var(--accent, #b8f36b); padding: 0 6px; }
 #boot-loader .boot-progress { margin-top: 48px; width: 100%; }
 #boot-loader .boot-progress-row {
   display: flex;
@@ -85,13 +85,13 @@ html.is-booting, html.is-booting body { overflow: hidden !important; height: 100
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
-#boot-loader .boot-progress-row span:first-child { color: #92979f; }
-#boot-loader .boot-progress-row span:last-child { color: #b8f36b; font-variant-numeric: tabular-nums; }
-#boot-loader .boot-track { height: 2px; width: 100%; overflow: hidden; background: rgba(255, 255, 255, 0.09); }
+#boot-loader .boot-progress-row span:first-child { color: var(--muted, #92979f); }
+#boot-loader .boot-progress-row span:last-child { color: var(--accent, #b8f36b); font-variant-numeric: tabular-nums; }
+#boot-loader .boot-track { height: 2px; width: 100%; overflow: hidden; background: var(--line, rgba(255, 255, 255, 0.09)); }
 #boot-loader .boot-track div {
   height: 100%;
   width: 0%;
-  background: #b8f36b;
+  background: var(--accent, #b8f36b);
   box-shadow: 0 0 12px rgba(184, 243, 107, 0.45);
 }
 #boot-loader .boot-meta {
@@ -104,14 +104,14 @@ html.is-booting, html.is-booting body { overflow: hidden !important; height: 100
   font-size: 9px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #666c75;
+  color: var(--subtle, #666c75);
 }
 #boot-loader .boot-meta span:last-child { display: flex; align-items: center; gap: 8px; }
 #boot-loader .boot-meta i {
   width: 4px;
   height: 4px;
   border-radius: 9999px;
-  background: #b8f36b;
+  background: var(--accent, #b8f36b);
   animation: boot-caret 1s steps(1) infinite;
 }
 `;
