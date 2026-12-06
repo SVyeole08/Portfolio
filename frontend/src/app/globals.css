@@ -119,6 +119,40 @@ a { color: inherit; text-decoration: none; }
   border-radius: 14px;
 }
 
+.skill-marker {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: .35;
+  transform: rotate(45deg);
+  transition: opacity .2s ease, box-shadow .2s ease;
+}
+.skill-row:hover .skill-marker {
+  opacity: 1;
+  box-shadow: 0 0 10px rgba(184, 243, 107, 0.45);
+}
+
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: .3rem .75rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 9999px;
+  background: var(--surface);
+  color: #b4b9c0;
+  font-size: .82rem;
+  line-height: 1.4;
+  transition: color .2s ease, border-color .2s ease, background-color .2s ease;
+}
+.skill-chip:hover {
+  color: var(--foreground);
+  border-color: rgba(184, 243, 107, 0.35);
+  background: var(--accent-soft);
+}
+
 .heat-cell {
   display: block;
   width: 14px;

@@ -13,6 +13,7 @@ import {
   skills,
 } from "../data/portfolio";
 import { ResumePreview } from "./ResumePreview";
+import { SkillsList } from "./SkillsList";
 
 const sectionGrid = "container-page grid gap-6 md:grid-cols-[minmax(160px,240px)_1fr] md:gap-10 lg:gap-14";
 
@@ -138,21 +139,7 @@ export default function Home() {
           <Reveal>
             <h2 className="eyebrow">03 / Skills</h2>
           </Reveal>
-          <div className="divide-y divide-white/[.08] border-y border-white/[.08]">
-            {skills.map((group) => (
-              <Reveal
-                key={group.category}
-                className="grid gap-3 py-5 sm:grid-cols-[minmax(140px,210px)_1fr] sm:gap-8"
-              >
-                <h3 className="font-medium text-slate-200">{group.category}</h3>
-                <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-400">
-                  {group.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </Reveal>
-            ))}
-          </div>
+          <SkillsList groups={skills} />
         </div>
       </section>
 
