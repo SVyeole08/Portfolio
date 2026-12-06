@@ -3,6 +3,7 @@
 import "lenis/dist/lenis.css";
 import { ReactLenis, useLenis } from "lenis/react";
 import { useEffect, useRef, type ReactNode } from "react";
+import { CustomCursor } from "./CustomCursor";
 import { CustomScrollbar } from "./CustomScrollbar";
 
 function ScrollController() {
@@ -84,6 +85,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     >
       <ScrollController />
       <CustomScrollbar />
+      <CustomCursor />
       {children}
     </ReactLenis>
   );
