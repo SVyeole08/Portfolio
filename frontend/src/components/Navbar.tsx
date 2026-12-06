@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
   ["About", "#about"],
@@ -28,7 +29,7 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header className="site-header fixed inset-x-0 top-0 z-50 border-b border-white/[.07] bg-[#0a0b0d]/90 backdrop-blur-md">
+    <header className="site-header fixed inset-x-0 top-0 z-50 border-b border-white/[.07] bg-[var(--background)]/90 backdrop-blur-md">
       <div className="container-page flex h-14 items-center justify-between">
         <a href="#home" className="-ml-2 flex h-11 items-center px-2 font-mono text-base font-bold tracking-tight">
           SY<span className="text-[var(--accent)]">.</span>
@@ -41,16 +42,19 @@ export function Navbar() {
             </a>
           ))}
         </nav>
-        <button
-          type="button"
-          className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-full text-slate-200 transition-colors hover:bg-white/[.06] md:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-        >
-          {open ? <X size={20} /> : <Menu size={20} />}
-        </button>
+        <div className="flex items-center gap-1">
+          <ThemeToggle />
+          <button
+            type="button"
+            className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-full text-slate-200 transition-colors hover:bg-white/[.06] md:hidden"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
       </div>
       {open && (
         <nav

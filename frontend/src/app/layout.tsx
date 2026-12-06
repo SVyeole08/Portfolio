@@ -33,23 +33,37 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  colorScheme: "dark",
+  colorScheme: "light dark",
   themeColor: "#0a0b0d",
 };
+
+const THEME_SCRIPT = `
+(function () {
+  try {
+    var theme = localStorage.getItem("portfolio-theme");
+    if (theme === "light" || theme === "dark") {
+      document.documentElement.dataset.theme = theme;
+    }
+  } catch (error) {
+    console.warn("Could not read the saved theme preference.", error);
+  }
+})();
+`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
-      className={`bg-[#0a0b0d] ${inter.variable} ${mono.variable}`}
-      style={{ background: "#0a0b0d" }}
+      data-theme="dark"
+      className={`${inter.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <head>
         <style dangerouslySetInnerHTML={{ __html: BOOT_LOADER_CSS }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: BOOT_LOADER_SCRIPT }} />
       </head>
-      <body style={{ background: "#0a0b0d" }} suppressHydrationWarning>
+      <body suppressHydrationWarning>
         <div id="boot-loader" role="status" aria-live="polite" aria-label="Loading portfolio" suppressHydrationWarning>
           <div className="boot-glow" />
           <div className="boot-panel">
