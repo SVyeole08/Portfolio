@@ -6,6 +6,7 @@
   --shadow-glow: 0 0 0 1px rgba(255,255,255,.08), 0 24px 80px rgba(0,0,0,.35);
 }
 
+@layer base {
 :root {
   --background: #0a0b0d;
   --surface: #101216;
@@ -186,4 +187,5 @@ a { color: inherit; text-decoration: none; }
   .site-header, #boot-loader { display: none !important; }
   .hero { padding-top: 0; }
   .reveal { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
 }
