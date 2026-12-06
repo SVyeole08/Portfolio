@@ -39,12 +39,17 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="bg-[#0a0b0d]" style={{ background: "#0a0b0d" }} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`bg-[#0a0b0d] ${inter.variable} ${mono.variable}`}
+      style={{ background: "#0a0b0d" }}
+      suppressHydrationWarning
+    >
       <head>
         <style dangerouslySetInnerHTML={{ __html: BOOT_LOADER_CSS }} />
         <script dangerouslySetInnerHTML={{ __html: BOOT_LOADER_SCRIPT }} />
       </head>
-      <body className={`${inter.variable} ${mono.variable}`} style={{ background: "#0a0b0d" }} suppressHydrationWarning>
+      <body style={{ background: "#0a0b0d" }} suppressHydrationWarning>
         <div id="boot-loader" role="status" aria-live="polite" aria-label="Loading portfolio" suppressHydrationWarning>
           <div className="boot-glow" />
           <div className="boot-panel">
