@@ -225,6 +225,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 :root[data-theme="light"] a[href^="mailto:"] { color: #fff; }
+:root[data-theme="light"] .hero-project-link { color: #fff; }
 
 /* Custom cursor: lime dot, expanding ring, and contextual VIEW label. */
 .custom-cursor {
