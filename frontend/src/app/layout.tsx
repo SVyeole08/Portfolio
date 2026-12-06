@@ -7,7 +7,7 @@ import { TokenDecoderLoader } from "../components/TokenDecoderLoader";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap", preload: false });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono", display: "swap", preload: false });
 
 const description =
   "Portfolio of Sarvadnya Yeole — statistics, data science, machine learning and software development.";
