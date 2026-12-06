@@ -1,0 +1,137 @@
+{
+  "planHash": "4b5060890faba0da181beba7d53433bb616c13adefdadcbe3eb9171ea205922e",
+  "phase": "baseline",
+  "recordedAtUtc": "2026-12-06T07:17:20.8323745Z",
+  "retryCount": 0,
+  "resetBaseline": true,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 46696,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "tsc-no-emit",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "",
+        "durationMs": 3141
+      },
+      {
+        "name": "next-builds",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\n\u003E sarvadnya-portfolio-frontend@1.0.0 build\n\u003E next build\n\n   \u25B2 Next.js 15.5.27\n   - Environments: .env.local\n   - Experiments (use with caution):\n     \u00B7 optimizePackageImports\n\n   Creating an optimized production build ...\n \u2713 Compiled successfully in 2.5s\n   Linting and checking validity of types ...\n   Collecting page data ...\n   Generating static pages (0/7) ...\n \u26A0 metadataBase property in metadata export is not set for resolving social open graph or twitter images, using \u0022http://localhost:3000\u0022. See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase\n   Generating static pages (1/7) \n   Generating static pages (3/7) \n   Generating static pages (5/7) \n \u2713 Generating static pages (7/7)\n   Finalizing page optimization ...\n   Collecting build traces ...\n\nRoute (app)                                 Size  First Load JS\n\u250C \u25CB /                                    9.57 kB         112 kB\n\u251C \u25CB /_not-found                            123 B         103 kB\n\u251C \u25CB /apple-icon.png                          0 B            0 B\n\u2514 \u25CB /icon.png                                0 B            0 B\n\u002B First Load JS shared by all             103 kB\n  \u251C chunks/255-ce8c7c75002f810b.js       46.5 kB\n  \u251C chunks/4bd1b696-c023c6e3521b1417.js  54.2 kB\n  \u2514 other shared chunks (total)           1.9 kB\n\n\n\u25CB  (Static)  prerendered as static content\n\n",
+        "durationMs": 23429
+      },
+      {
+        "name": "dev-server-serves-home",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!DOCTYPE html\u003E\u003C!--L2H11Kh6vGf6N_0DDEb1z--\u003E\u003Chtml lang=\u0022en\u0022 class=\u0022bg-[#0a0b0d]\u0022 style=\u0022background:#0a0b0d\u0022\u003E\u003Chead\u003E\u003Cmeta charSet=\u0022utf-8\u0022/\u003E\u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1, viewport-fit=cover\u0022/\u003E\u003Clink rel=\u0022preload\u0022 href=\u0022/_next/static/media/e4af272ccee01ff0-s.p.woff2\u0022 as=\u0022font\u0022 crossorigin=\u0022\u0022 type=\u0022font/woff2\u0022/\u003E\u003Clink rel=\u0022preload\u0022 as=\u0022image\u0022 imageSrcSet=\u0022/_next/image?url=%2Fprofile.jpg\u0026amp;w=64\u0026amp;q=75 64w, /_next/image?url=%2Fprofile.jpg\u0026amp;w=128\u0026amp;q=75 128w, /_next/image?url=%2Fprofile.jpg\u0026amp;w=256\u0026amp;q=75 256w, /_next/image?url=%2Fprofile.jpg\u0026amp;w=320\u0026amp;q=75 320w, /_next/image?url=%2Fprofile.jpg\u0026amp;w=360\u0026amp;q=75 360w, /_next/image?url=%2Fprofile.jpg\u0026amp;w=384\u0026amp;q=75 384w, /_next/image?url=%2Fprofile.jpg\u0026amp;w=414\u0026amp;q=75 414w, /_next/image?url=%2Fprofile.jpg\u0026amp;w=480\u0026amp;q=75 480w, /_next/image?url=%2Fprofile.jpg\u0026amp;w=640\u0026amp;q=75 640w, /_next/image?url=%2Fprofile.jpg\u0026amp;w=750\u0026amp;q=75 750w, /_next/image?url=%2Fprofile.jpg\u0026amp;w=828\u0026amp;q=75 828w, /_next/image?url=%2Fprofile.jpg\u0026amp;w=1080\u0026amp;q=75 1080w, /_next/image?url=%2Fprofile.jpg\u0026amp;w=1200\u0026amp;q=75 1200w, /_next/image?url=%2Fprofile.jpg\u0026amp;w=1920\u0026amp;q=75 1920w\u0022 imageSizes=\u0022(max-width: 399px) 240px, (max-width: 1023px) 280px, 340px\u0022 fetchPriority=\u0022high\u0022/\u003E\u003Clink rel=\u0022stylesheet\u0022 href=\u0022/_next/static/css/38f8b73509772563.css\u0022 data-precedence=\u0022next\u0022/\u003E\u003Clink rel=\u0022preload\u0022 as=\u0022script\u0022 fetchPriority=\u0022low\u0022 href=\u0022/_next/static/chunks/webpack-ea25e3e073c02ffe.js\u0022/\u003E\u003Cscript src=\u0022/_next/static/chunks/4bd1b696-c023c6e3521b1417.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/255-ce8c7c75002f810b.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/main-app-48d08c7eac44f72b.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/app/layout-0e2395ed7b755904.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/app/not-found-cbcd219b8e9a5e57.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/121-56d272d43e23cea1.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cscript src=\u0022/_next/static/chunks/app/page-13899867adf2aadf.js\u0022 async=\u0022\u0022\u003E\u003C/script\u003E\u003Cmeta name=\u0022next-size-adjust\u0022 content=\u0022\u0022/\u003E\u003Cmeta name=\u0022theme-color\u0022 content=\u0022#0a0b0d\u0022/\u003E\u003Cmeta name=\u0022color-scheme\u0022 content=\u0022dark\u0022/\u003E\u003Ctitle\u003ESarvadnya Yeole\u003C/title\u003E\u003Cmeta name=\u0022description\u0022 content=\u0022Portfolio of Sarvadnya Yeole \u2014 statistics, data science, machine learning and software development.\u0022/\u003E\u003Cmeta name=\u0022application-name\u0022 content=\u0022Sarvadnya Yeole Portfolio\u0022/\u003E\u003Cmeta name=\u0022author\u0022 content=\u0022Sarvadnya Yeole\u0022/\u003E\u003Cmeta name=\u0022keywords\u0022 content=\u0022Sarvadnya Yeole,portfolio,statistics,data science,machine learning,software development\u0022/\u003E\u003Cmeta name=\u0022robots\u0022 content=\u0022index, follow\u0022/\u003E\u003Cmeta name=\u0022format-detection\u0022 content=\u0022telephone=no, address=no, email=no\u0022/\u003E\u003Cmeta property=\u0022og:title\u0022 content=\u0022Sarvadnya Yeole\u0022/\u003E\u003Cmeta property=\u0022og:description\u0022 content=\u0022Portfolio of Sarvadnya Yeole \u2014 statistics, data science, machine learning and software development.\u0022/\u003E\u003Cmeta property=\u0022og:image\u0022 content=\u0022http://localhost:3000/profile.jpg\u0022/\u003E\u003Cmeta property=\u0022og:image:alt\u0022 content=\u0022Portrait of Sarvadnya Yeole\u0022/\u003E\u003Cmeta property=\u0022og:type\u0022 content=\u0022website\u0022/\u003E\u003Cmeta name=\u0022twitter:card\u0022 content=\u0022summary\u0022/\u003E\u003Cmeta name=\u0022twitter:title\u0022 content=\u0022Sarvadnya Yeole\u0022/\u003E\u003Cmeta name=\u0022twitter:description\u0022 content=\u0022Portfolio of Sarvadnya Yeole \u2014 statistics, data science, machine learning and software development.\u0022/\u003E\u003Cmeta name=\u0022twitter:image\u0022 content=\u0022http://localhost:3000/profile.jpg\u0022/\u003E\u003Clink rel=\u0022icon\u0022 href=\u0022/favicon.ico\u0022 type=\u0022image/x-icon\u0022 sizes=\u002216x16\u0022/\u003E\u003Clink rel=\u0022icon\u0022 href=\u0022/icon.png?9ec1f3020831d9a4\u0022 type=\u0022image/png\u0022 sizes=\u0022256x256\u0022/\u003E\u003Clink rel=\u0022apple-touch-icon\u0022 href=\u0022/apple-icon.png?66783ba99762ee20\u0022 type=\u0022image/png\u0022 sizes=\u0022180x180\u0022/\u003E\u003Cstyle\u003E\nhtml, body { background: #0a0b0d; }\nhtml.is-booting, html.is-booting body { overflow: hidden !important; height: 100%; }\n#boot-loader {\n  position: fixed;\n  inset: 0;\n  z-index: 100;\n  display: flex;\n  min-height: 100svh;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  overflow: hidden;\n  background: #0a0b0d;\n  color: #f4f5f2;\n  padding: 0 20px;\n  opacity: 1;\n  transition: opacity 280m\n\u2026[truncated]",
+        "durationMs": 1409
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\n\u003E sarvadnya-portfolio-frontend@1.0.0 test\n\u003E vitest run\n\n\n RUN  v5.1.2 /run/media/sarvadnya/Workspace/Portfolio/frontend\n\n\n Test Files  1 passed (1)\n      Tests  2 passed (2)\n   Start at  12:47:20\n   Duration  273ms (transform 69%, import 16%, tests 8%, worker 6%)\n\n",
+        "durationMs": 1234,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 2,
+          "testsPassed": 2,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      }
+    ],
+    "executions": [
+      {
+        "source": "setup[0]",
+        "resolvedExecutable": "/home/sarvadnya/.nvm/versions/node/v24.22.0/bin/npm",
+        "args": [
+          "ci"
+        ],
+        "cwd": "/run/media/sarvadnya/Workspace/Portfolio/frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux"
+      },
+      {
+        "source": "tsc-no-emit",
+        "resolvedExecutable": "/home/sarvadnya/.nvm/versions/node/v24.22.0/bin/npx",
+        "args": [
+          "tsc",
+          "--noEmit"
+        ],
+        "cwd": "/run/media/sarvadnya/Workspace/Portfolio/frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux"
+      },
+      {
+        "source": "next-builds",
+        "resolvedExecutable": "/home/sarvadnya/.nvm/versions/node/v24.22.0/bin/npm",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "/run/media/sarvadnya/Workspace/Portfolio/frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux"
+      },
+      {
+        "source": "dev-server-serves-home",
+        "resolvedExecutable": "/home/sarvadnya/.nvm/versions/node/v24.22.0/bin/npm",
+        "args": [
+          "run",
+          "start",
+          "--",
+          "--hostname",
+          "127.0.0.1",
+          "--port",
+          "43127"
+        ],
+        "cwd": "/run/media/sarvadnya/Workspace/Portfolio/frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux"
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "/home/sarvadnya/.nvm/versions/node/v24.22.0/bin/npm",
+        "args": [
+          "test"
+        ],
+        "cwd": "/run/media/sarvadnya/Workspace/Portfolio/frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux"
+      }
+    ]
+  }
+}
