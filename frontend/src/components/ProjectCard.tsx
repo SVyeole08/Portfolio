@@ -1,4 +1,4 @@
-import { ArrowUpRight, FileText, Github } from "lucide-react";
+import { ArrowUpRight, FileText, GitBranch } from "lucide-react";
 import type { Project } from "../data/portfolio";
 
 export function ProjectCard({
@@ -32,7 +32,7 @@ export function ProjectCard({
           rel="noreferrer"
           className="inline-flex items-center gap-1.5 text-slate-400 hover:text-white"
         >
-          <Github size={15} /> GitHub
+          <GitBranch size={15} /> GitHub
         </a>
         {project.docs && (
           <a
