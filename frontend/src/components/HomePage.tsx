@@ -95,8 +95,8 @@ export default function Home() {
               <p key={p}>{p}</p>
             ))}
             <p className="text-slate-200">
-              My goal is to combine statistical thinking with practical
-              engineering and machine learning.
+              I aim to merge my statistical understanding with engineering and
+              ML expertise.
             </p>
           </Reveal>
         </div>
@@ -161,12 +161,12 @@ export default function Home() {
           <Reveal className="grid gap-4 md:grid-cols-[minmax(160px,240px)_1fr] md:gap-10 lg:gap-14">
             <p className="eyebrow">04 / Projects</p>
             <div>
-              <h2 className="text-balance text-2xl font-semibold tracking-tight sm:text-3xl">
-                Selected work.
+              <h2 className="text-3xl font-semibold tracking-tight">
+                Notable projects.
               </h2>
-              <p className="mt-2 max-w-2xl text-pretty text-sm leading-6 text-slate-400">
-                Projects where data, modeling, implementation, and deployment
-                meet.
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
+                Projects that incorporate data, modelling, development and
+                deployment.
               </p>
             </div>
           </Reveal>
@@ -229,11 +229,11 @@ export default function Home() {
           </Reveal>
           <Reveal>
             <div className="border-t border-white/10 pt-6">
-              <h2 className="max-w-2xl text-balance text-2xl font-semibold tracking-tight min-[400px]:text-3xl sm:text-4xl">
-                Have an opportunity or project worth discussing?
+              <h2 className="max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
+                Have a suitable project or position?
               </h2>
-              <p className="mt-3 max-w-xl text-pretty text-sm leading-6 text-slate-400">
-                The fastest way to reach me is by email or LinkedIn.
+              <p className="mt-3 max-w-xl text-sm leading-6 text-slate-500">
+                The quickest method of contact is via email or LinkedIn.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
