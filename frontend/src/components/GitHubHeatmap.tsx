@@ -92,7 +92,21 @@ export function GitHubHeatmap() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-white/[.08] pb-4">
         <div><p className="text-2xl font-semibold tracking-tight">{data.total.toLocaleString()}</p><p className="mt-1 text-xs text-slate-600">contributions in the last year</p></div>
-        <a href="https://github.com/SVyeole08" target="_blank" rel="noreferrer" className="text-xs text-slate-400 hover:text-[var(--accent)]">github.com/SVyeole08 ↗</a>
+        <a
+          href="https://github.com/SVyeole08"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Visit SVyeole08 on GitHub"
+          className="inline-flex text-slate-400 hover:text-[var(--accent)]"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="h-5 w-5 fill-current"
+          >
+            <path d="M12 .297a12 12 0 0 0-3.797 23.4c.6.111.82-.261.82-.577v-2.234c-3.338.726-4.043-1.416-4.043-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.3-5.467-1.333-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23a11.5 11.5 0 0 1 6.006 0c2.291-1.552 3.297-1.23 3.297-1.23.655 1.652.243 2.873.12 3.176.77.84 1.235 1.91 1.235 3.221 0 4.61-2.807 5.628-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.216.694.825.576A12.001 12.001 0 0 0 12 .297" />
+          </svg>
+        </a>
       </div>
 
       <div

@@ -3,7 +3,7 @@ export const siteConfig = {
   role: "Statistics Student | AI/ML Developer",
   location: "Maharashtra, India",
   intro:
-    "I am a Statistics student who continues to develop Python, Machine Learning, Data Science and Software Engineering expertise.",
+    "I am a Statistics student who continues to develop in Python, Machine Learning, Data Science and Software Engineering expertise.",
   availability: "Currently learning, building, and looking for opportunities to grow.",
   email: "sarvadnyayeole.contact@gmail.com",
   github: "https://github.com/SVyeole08",
