@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ThemeToggle } from "../components/ThemeToggle";
 
 export const metadata: Metadata = {
   title: "404 : Page Not Found | Sarvadnya Yeole",
@@ -20,9 +21,12 @@ export default function NotFound() {
             SY<span className="text-[var(--accent)]">.</span>
           </a>
 
-          <span className="font-mono text-[10px] tracking-[0.15em] text-slate-500 sm:text-xs sm:tracking-[0.2em]">
-            PERSONAL PORTFOLIO
-          </span>
+          <div className="flex items-center gap-4">
+            <span className="font-mono text-[10px] tracking-[0.15em] text-slate-500 sm:text-xs sm:tracking-[0.2em]">
+              PERSONAL PORTFOLIO
+            </span>
+            <ThemeToggle />
+          </div>
         </div>
       </header>
       <section className="relative z-10 flex flex-1 items-center">
@@ -61,7 +65,7 @@ export default function NotFound() {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href="/"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-black transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--background)] transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
                 >
                   <ArrowLeft size={15} aria-hidden="true" />
                   Back to homepage

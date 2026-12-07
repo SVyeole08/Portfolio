@@ -60,7 +60,7 @@ export function GitHubHeatmap() {
         if (error.name !== "AbortError") {
           const message = error instanceof Error && error.message && error.message !== "Failed to fetch"
             ? error.message
-            : "Could not reach the backend API. Make sure FastAPI is running.";
+            : "Could not reach the backend API.";
           setData({ total: 0, days: [], source: "error", message });
         }
       })
