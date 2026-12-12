@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { ThemeToggle } from "../components/ThemeToggle";
 
 export const metadata: Metadata = {
-  title: "404 : Page Not Found | Sarvadnya Yeole",
+  title: "404 : Page Not Found",
   description:
     "This page couldn't be found. Return to Sarvadnya Yeole's portfolio.",
+  robots: { index: false, follow: true },
 };
 
 export default function NotFound() {

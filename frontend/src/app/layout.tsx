@@ -4,6 +4,8 @@ import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { BOOT_LOADER_CSS, BOOT_LOADER_SCRIPT } from "../components/bootLoader";
 import { SmoothScroll } from "../components/SmoothScroll";
 import { TokenDecoderLoader } from "../components/TokenDecoderLoader";
+import { siteConfig } from "../data/portfolio";
+import { getSiteUrl, getXHandle, siteSeo } from "../lib/seo";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -20,36 +22,56 @@ const mono = JetBrains_Mono({
   preload: false,
 });
 
-const description =
-  "Portfolio of Sarvadnya Yeole — statistics, data science, machine learning and software development.";
+const siteUrl = getSiteUrl();
+const xHandle = getXHandle(siteConfig.x);
 
 export const metadata: Metadata = {
-  title: "Sarvadnya Yeole",
-  description,
-  applicationName: "Sarvadnya Yeole Portfolio",
-  authors: [{ name: "Sarvadnya Yeole" }],
-  keywords: [
-    "Sarvadnya Yeole",
-    "portfolio",
-    "statistics",
-    "data science",
-    "machine learning",
-    "software development",
-  ],
+  metadataBase: siteUrl,
+  title: {
+    default: siteSeo.title,
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteSeo.description,
+  applicationName: `${siteConfig.name} Portfolio`,
+  authors: [{ name: siteConfig.name, url: siteConfig.github }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  category: "technology",
+  referrer: "origin-when-cross-origin",
+  keywords: siteSeo.keywords,
+  alternates: {
+    canonical: "/",
+  },
   formatDetection: { telephone: false, email: false, address: false },
   openGraph: {
-    type: "website",
-    title: "Sarvadnya Yeole",
-    description,
-    images: [{ url: "/profile.jpg", alt: "Portrait of Sarvadnya Yeole" }],
+    type: "profile",
+    firstName: "Sarvadnya",
+    lastName: "Yeole",
+    username: "SVyeole08",
+    locale: "en_IN",
+    url: "/",
+    siteName: `${siteConfig.name} Portfolio`,
+    title: siteSeo.title,
+    description: siteSeo.description,
   },
   twitter: {
-    card: "summary",
-    title: "Sarvadnya Yeole",
-    description,
-    images: ["/profile.jpg"],
+    card: "summary_large_image",
+    title: siteSeo.title,
+    description: siteSeo.description,
+    ...(xHandle ? { creator: xHandle, site: xHandle } : {}),
   },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  manifest: "/manifest.webmanifest",
 };
 
 export const viewport: Viewport = {
@@ -57,7 +79,10 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   colorScheme: "light dark",
-  themeColor: "#07080a",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f4ef" },
+  ],
 };
 
 const THEME_SCRIPT = `
