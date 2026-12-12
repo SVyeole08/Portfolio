@@ -97,11 +97,7 @@ export function HeroSection() {
           data-hero-reveal
           className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-[var(--muted)]"
         >
-          <span className="inline-flex items-center gap-2.5 text-[var(--foreground)]">
-            <span
-              aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
-            />
+          <span className="text-[var(--foreground)]">
             {siteConfig.availability}
           </span>
           <span

@@ -17,7 +17,7 @@ const THEME_STORAGE_KEY = "portfolio-theme";
 
 function updateThemeColor(theme: Theme) {
   const themeColor = document.querySelector('meta[name="theme-color"]');
-  themeColor?.setAttribute("content", theme === "light" ? "#f6f7f3" : "#07080a");
+  themeColor?.setAttribute("content", theme === "light" ? "#f6f4ef" : "#09090b");
 }
 
 function HorizonDawnIcon({ active }: { active: boolean }) {
@@ -30,7 +30,7 @@ function HorizonDawnIcon({ active }: { active: boolean }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className={`absolute h-[18px] w-[18px] transition-all duration-300 ease-out ${
+      className={`pointer-events-none absolute h-[18px] w-[18px] transition-all duration-300 ease-out ${
         active
           ? "translate-y-0 scale-100 opacity-100"
           : "translate-y-1.5 scale-75 opacity-0"
@@ -54,7 +54,7 @@ function EclipseOrbitIcon({ active }: { active: boolean }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className={`absolute h-[18px] w-[18px] transition-all duration-300 ease-out ${
+      className={`pointer-events-none absolute h-[18px] w-[18px] transition-all duration-300 ease-out ${
         active
           ? "rotate-0 scale-100 opacity-100"
           : "rotate-45 scale-75 opacity-0"
@@ -99,48 +99,7 @@ export function ThemeToggle() {
     }
   }
 
-  function toggleTheme() {
-    const nextTheme: Theme =
-      document.documentElement.dataset.theme === "light" ? "dark" : "light";
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const doc = document as DocumentWithViewTransition;
-
-    if (typeof doc.startViewTransition === "function" && !reducedMotion) {
-      const rect = buttonRef.current?.getBoundingClientRect();
-      const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
-      const y = rect ? rect.top + rect.height / 2 : 28;
-      const endRadius = Math.hypot(
-        Math.max(x, window.innerWidth - x),
-        Math.max(y, window.innerHeight - y),
-      );
-
-      const transition = doc.startViewTransition(() => {
-        flushSync(() => {
-          applyTheme(nextTheme);
-        });
-      });
-
-      transition.ready
-        .then(() => {
-          document.documentElement.animate(
-            {
-              clipPath: [
-                `circle(0px at ${x}px ${y}px)`,
-                `circle(${endRadius}px at ${x}px ${y}px)`,
-              ],
-            },
-            {
-              duration: 560,
-              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-              pseudoElement: "::view-transition-new(root)",
-            },
-          );
-        })
-        .catch(() => {});
-      return;
-    }
-
+  function runFallbackTransition(nextTheme: Theme, reducedMotion: boolean) {
     if (!reducedMotion) {
       document.documentElement.classList.add("theme-transitioning");
       if (fallbackTimerRef.current) {
@@ -150,8 +109,59 @@ export function ThemeToggle() {
         document.documentElement.classList.remove("theme-transitioning");
       }, 380);
     }
-
     applyTheme(nextTheme);
+  }
+
+  function toggleTheme() {
+    const nextTheme: Theme =
+      document.documentElement.dataset.theme === "light" ? "dark" : "light";
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+    const doc = document as DocumentWithViewTransition;
+
+    // On mobile/coarse devices, skip View Transitions API (which can stall with fixed blur/WebGL)
+    if (typeof doc.startViewTransition === "function" && !reducedMotion && !isCoarsePointer) {
+      try {
+        const rect = buttonRef.current?.getBoundingClientRect();
+        const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+        const y = rect ? rect.top + rect.height / 2 : 28;
+        const endRadius = Math.hypot(
+          Math.max(x, window.innerWidth - x),
+          Math.max(y, window.innerHeight - y),
+        );
+
+        const transition = doc.startViewTransition(() => {
+          flushSync(() => {
+            applyTheme(nextTheme);
+          });
+        });
+
+        transition.ready
+          .then(() => {
+            document.documentElement.animate(
+              {
+                clipPath: [
+                  `circle(0px at ${x}px ${y}px)`,
+                  `circle(${endRadius}px at ${x}px ${y}px)`,
+                ],
+              },
+              {
+                duration: 560,
+                easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+                pseudoElement: "::view-transition-new(root)",
+              },
+            );
+          })
+          .catch(() => {});
+        return;
+      } catch {
+        runFallbackTransition(nextTheme, reducedMotion);
+        return;
+      }
+    }
+
+    runFallbackTransition(nextTheme, reducedMotion);
   }
 
   const nextTheme = theme === "dark" ? "light" : "dark";
@@ -163,7 +173,7 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={`Switch to ${nextTheme} mode`}
       title={`Switch to ${nextTheme} mode`}
-      className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] text-[var(--muted)] transition-colors duration-200 hover:border-[var(--accent-border)] hover:bg-[var(--hover-surface)] hover:text-[var(--accent)]"
+      className="relative z-10 inline-flex h-10 w-10 touch-manipulation items-center justify-center rounded-full border border-[var(--line)] text-[var(--muted)] transition-colors duration-200 hover:border-[var(--accent-border)] hover:bg-[var(--hover-surface)] hover:text-[var(--accent)]"
     >
       <HorizonDawnIcon active={theme === "dark"} />
       <EclipseOrbitIcon active={theme === "light"} />

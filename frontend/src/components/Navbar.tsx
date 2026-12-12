@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { gsap, MOTION, prefersReducedMotion } from "../lib/gsap";
 import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
@@ -17,7 +16,6 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>("");
   const [scrolled, setScrolled] = useState(false);
-  const mobileNavRef = useRef<HTMLElement>(null);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -91,26 +89,6 @@ export function Navbar() {
     window.addEventListener("keydown", onKey);
     desktop.addEventListener("change", onChange);
 
-    if (mobileNavRef.current && !prefersReducedMotion()) {
-      const items = mobileNavRef.current.querySelectorAll("a");
-      const ctx = gsap.context(() => {
-        gsap.from(items, {
-          y: 12,
-          opacity: 0,
-          duration: MOTION.durationFast,
-          stagger: 0.04,
-          ease: MOTION.easeOut,
-          clearProps: "transform,opacity",
-        });
-      }, mobileNavRef);
-
-      return () => {
-        ctx.revert();
-        window.removeEventListener("keydown", onKey);
-        desktop.removeEventListener("change", onChange);
-      };
-    }
-
     return () => {
       window.removeEventListener("keydown", onKey);
       desktop.removeEventListener("change", onChange);
@@ -120,14 +98,17 @@ export function Navbar() {
   return (
     <header
       className={`site-header fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ${
-        scrolled || open
-          ? "border-b border-[var(--line-soft)] bg-[var(--background)]/92 backdrop-blur-md"
-          : "border-b border-transparent bg-transparent"
+        open
+          ? "border-b border-[var(--line-soft)] bg-[var(--background)]"
+          : scrolled
+            ? "border-b border-[var(--line-soft)] bg-[var(--background)]/92 backdrop-blur-md"
+            : "border-b border-transparent bg-transparent"
       }`}
     >
       <div className="container-page flex h-15 items-center justify-between">
         <a
           href="#home"
+          onClick={() => setOpen(false)}
           className="-ml-2 flex h-11 items-center gap-2.5 px-2 font-mono text-base font-bold tracking-tight text-[var(--foreground)]"
         >
           <span>
@@ -168,28 +149,28 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-1.5">
+        <div className="relative z-10 flex items-center gap-1.5">
           <ThemeToggle />
           <button
             ref={toggleBtnRef}
             type="button"
-            className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--foreground)] transition-colors hover:bg-[var(--hover-surface)] md:hidden"
+            className="-mr-1 inline-flex h-11 w-11 touch-manipulation items-center justify-center rounded-full text-[var(--foreground)] transition-colors hover:bg-[var(--hover-surface)] md:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-nav"
           >
-            {open ? <X size={20} /> : <Menu size={20} />}
+            {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
         </div>
       </div>
 
       {open && (
         <nav
-          ref={mobileNavRef}
           id="mobile-nav"
           aria-label="Mobile"
-          className="container-page flex max-h-[calc(100dvh-3.75rem)] flex-col overflow-y-auto border-t border-[var(--line-soft)] py-3 md:hidden"
+          data-lenis-prevent
+          className="container-page flex max-h-[calc(100dvh-3.75rem)] flex-col overflow-y-auto border-t border-[var(--line-soft)] bg-[var(--background)] py-3 md:hidden"
         >
           {links.map((item) => {
             const isActive = activeId === item.id;
@@ -198,7 +179,7 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className={`flex min-h-12 items-center border-b border-[var(--line-soft)] text-base transition-colors last:border-b-0 ${
+                className={`flex min-h-12 touch-manipulation items-center border-b border-[var(--line-soft)] text-base transition-colors last:border-b-0 ${
                   isActive
                     ? "text-[var(--accent)]"
                     : "text-[var(--foreground)] hover:text-[var(--accent)]"
