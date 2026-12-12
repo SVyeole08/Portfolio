@@ -30,9 +30,12 @@ export function ResumePreview({ resumePath, fileName }: ResumePreviewProps) {
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/10 px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:border-white/20 hover:bg-white/[.03]"
+        data-cursor-view
+        data-cursor-label="PDF"
+        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)]/70 px-5 py-2.5 text-sm font-medium text-[var(--foreground)] transition-[border-color,background-color,color] duration-200 hover:border-[var(--accent-border)] hover:bg-[var(--hover-surface)]"
       >
-        <FileText size={15} /> Resume
+        <FileText size={15} className="text-[var(--accent)]" aria-hidden="true" />
+        <span>Resume</span>
       </button>
 
       <dialog
@@ -43,14 +46,14 @@ export function ResumePreview({ resumePath, fileName }: ResumePreviewProps) {
         }}
         aria-labelledby="resume-preview-title"
         data-lenis-prevent
-        className="m-0 h-[100dvh] max-h-none w-screen max-w-none overflow-hidden border-white/10 sm:m-auto sm:h-[min(92dvh,1000px)] sm:w-[min(92vw,900px)] sm:rounded-2xl sm:border bg-[var(--surface)] p-0 text-[var(--foreground)] shadow-2xl shadow-black/60 backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+        className="m-0 h-[100dvh] max-h-none w-screen max-w-none overflow-hidden border-[var(--line)] bg-[var(--surface)] p-0 text-[var(--foreground)] shadow-2xl shadow-black/60 backdrop:bg-black/75 backdrop:backdrop-blur-sm sm:m-auto sm:h-[min(92dvh,1000px)] sm:w-[min(92vw,900px)] sm:rounded-xl sm:border"
       >
         {open && (
           <div className="flex h-full flex-col">
-            <header className="flex items-center justify-between gap-3 border-b border-white/10 px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-5 sm:pt-3">
+            <header className="flex items-center justify-between gap-3 border-b border-[var(--line-soft)] px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-5 sm:pt-3">
               <h2
                 id="resume-preview-title"
-                className="truncate text-sm font-medium text-slate-200"
+                className="truncate font-mono text-xs uppercase tracking-[0.14em] text-[var(--muted)]"
               >
                 Resume preview
               </h2>
@@ -60,7 +63,7 @@ export function ResumePreview({ resumePath, fileName }: ResumePreviewProps) {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Open resume in new tab"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/10 px-3 text-xs font-medium text-slate-300 transition hover:border-white/20 hover:bg-white/[.03] sm:px-3.5"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--line)] px-3 text-xs font-medium text-[var(--foreground)] transition hover:border-[var(--accent-border)] hover:bg-[var(--hover-surface)] sm:px-3.5"
                 >
                   <ExternalLink size={13} aria-hidden="true" />
                   <span className="hidden sm:inline">Open in new tab</span>
@@ -68,15 +71,15 @@ export function ResumePreview({ resumePath, fileName }: ResumePreviewProps) {
                 <a
                   href={resumePath}
                   download={fileName}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--accent)] px-3.5 text-xs font-semibold text-black transition hover:brightness-95"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--accent)] px-3.5 text-xs font-semibold text-[var(--accent-ink)] transition hover:brightness-95"
                 >
-                  <Download size={13} /> Download
+                  <Download size={13} aria-hidden="true" /> Download
                 </a>
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Close resume preview"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-400 transition hover:bg-white/[.06] hover:text-slate-100"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--muted)] transition hover:bg-[var(--hover-surface)] hover:text-[var(--foreground)]"
                 >
                   <X size={16} />
                 </button>
@@ -91,7 +94,7 @@ export function ResumePreview({ resumePath, fileName }: ResumePreviewProps) {
                 className="h-full w-full"
               >
                 <div className="flex h-full flex-col items-center justify-center gap-4 px-6 text-center">
-                  <p className="max-w-sm text-sm leading-6 text-slate-400">
+                  <p className="max-w-sm text-sm leading-6 text-[var(--muted)]">
                     Your browser can&apos;t display the PDF inline. Open it in a
                     new tab or download it instead.
                   </p>
@@ -100,14 +103,14 @@ export function ResumePreview({ resumePath, fileName }: ResumePreviewProps) {
                       href={resumePath}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm text-slate-200 hover:bg-white/[.03]"
+                      className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm text-[var(--foreground)] hover:bg-[var(--hover-surface)]"
                     >
                       <ExternalLink size={14} /> Open
                     </a>
                     <a
                       href={resumePath}
                       download={fileName}
-                      className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-black"
+                      className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-ink)]"
                     >
                       <Download size={14} /> Download
                     </a>

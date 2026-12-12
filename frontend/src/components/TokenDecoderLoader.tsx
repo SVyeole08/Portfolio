@@ -6,6 +6,7 @@ declare global {
   interface Window {
     __portfolioHydrated?: boolean;
     __bootLoaderStarted?: boolean;
+    __portfolioBootComplete?: boolean;
   }
 }
 

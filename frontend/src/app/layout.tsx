@@ -1,13 +1,24 @@
 import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { BOOT_LOADER_CSS, BOOT_LOADER_SCRIPT } from "../components/bootLoader";
 import { SmoothScroll } from "../components/SmoothScroll";
 import { TokenDecoderLoader } from "../components/TokenDecoderLoader";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono", display: "swap", preload: false });
+const display = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-display",
+  weight: ["500", "600", "700"],
+  display: "swap",
+});
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+  preload: false,
+});
 
 const description =
   "Portfolio of Sarvadnya Yeole — statistics, data science, machine learning and software development.";
@@ -17,7 +28,14 @@ export const metadata: Metadata = {
   description,
   applicationName: "Sarvadnya Yeole Portfolio",
   authors: [{ name: "Sarvadnya Yeole" }],
-  keywords: ["Sarvadnya Yeole", "portfolio", "statistics", "data science", "machine learning", "software development"],
+  keywords: [
+    "Sarvadnya Yeole",
+    "portfolio",
+    "statistics",
+    "data science",
+    "machine learning",
+    "software development",
+  ],
   formatDetection: { telephone: false, email: false, address: false },
   openGraph: {
     type: "website",
@@ -25,7 +43,12 @@ export const metadata: Metadata = {
     description,
     images: [{ url: "/profile.jpg", alt: "Portrait of Sarvadnya Yeole" }],
   },
-  twitter: { card: "summary", title: "Sarvadnya Yeole", description, images: ["/profile.jpg"] },
+  twitter: {
+    card: "summary",
+    title: "Sarvadnya Yeole",
+    description,
+    images: ["/profile.jpg"],
+  },
   robots: { index: true, follow: true },
 };
 
@@ -34,7 +57,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   colorScheme: "light dark",
-  themeColor: "#0a0b0d",
+  themeColor: "#07080a",
 };
 
 const THEME_SCRIPT = `
@@ -43,6 +66,7 @@ const THEME_SCRIPT = `
     var theme = localStorage.getItem("portfolio-theme");
     if (theme === "light" || theme === "dark") {
       document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
     }
   } catch (error) {
     console.warn("Could not read the saved theme preference.", error);
@@ -55,7 +79,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en"
       data-theme="dark"
-      className={`${inter.variable} ${mono.variable}`}
+      className={`${inter.variable} ${display.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -64,7 +88,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: BOOT_LOADER_SCRIPT }} />
       </head>
       <body suppressHydrationWarning>
-        <div id="boot-loader" role="status" aria-live="polite" aria-label="Loading portfolio" suppressHydrationWarning>
+        <div
+          id="boot-loader"
+          role="status"
+          aria-live="polite"
+          aria-label="Loading portfolio"
+          suppressHydrationWarning
+        >
           <div className="boot-glow" />
           <div className="boot-panel">
             <p className="boot-kicker">Portfolio</p>

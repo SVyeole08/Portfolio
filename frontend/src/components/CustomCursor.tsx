@@ -1,86 +1,165 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { gsap, prefersReducedMotion } from "../lib/gsap";
 
-type CursorPosition = {
-  x: number;
-  y: number;
-  targetX: number;
-  targetY: number;
-  frame: number;
-  initialized: boolean;
-};
-
-const HOVER_TARGETS =
+const INTERACTIVE_TARGETS =
   "a, button, input, textarea, select, summary, [role='button'], [data-cursor-hover]";
 const VIEW_TARGETS = "[data-cursor-view]";
+const TEXT_TARGETS = "p, h1, h2, h3, h4, blockquote, code";
+const EMBED_TARGETS = "object, iframe, embed, video";
 
 export function CustomCursor() {
-  const cursorRef = useRef<HTMLDivElement>(null);
+  const coreRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
+  const pulseRef = useRef<HTMLSpanElement>(null);
+  const badgeRef = useRef<HTMLDivElement>(null);
+  const labelRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const cursor = cursorRef.current;
+    const core = coreRef.current;
+    const ring = ringRef.current;
+    const pulse = pulseRef.current;
+    const badge = badgeRef.current;
+    const labelEl = labelRef.current;
 
     if (
-      !cursor ||
+      !core ||
+      !ring ||
+      !badge ||
       !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      prefersReducedMotion()
     ) {
       return;
     }
 
-    const position: CursorPosition = {
-      x: 0,
-      y: 0,
-      targetX: 0,
-      targetY: 0,
-      frame: 0,
-      initialized: false,
+    gsap.set([core, ring, badge], { xPercent: -50, yPercent: -50 });
+
+    // Dual-layer physics: instant core for click accuracy, smooth trailing ring & badge
+    const coreX = gsap.quickTo(core, "x", { duration: 0.055, ease: "power3.out" });
+    const coreY = gsap.quickTo(core, "y", { duration: 0.055, ease: "power3.out" });
+
+    const ringX = gsap.quickTo(ring, "x", { duration: 0.24, ease: "power3.out" });
+    const ringY = gsap.quickTo(ring, "y", { duration: 0.24, ease: "power3.out" });
+    const ringScaleX = gsap.quickTo(ring, "scaleX", { duration: 0.22, ease: "power2.out" });
+    const ringScaleY = gsap.quickTo(ring, "scaleY", { duration: 0.22, ease: "power2.out" });
+    const ringRot = gsap.quickTo(ring, "rotation", { duration: 0.18, ease: "power2.out" });
+
+    const badgeX = gsap.quickTo(badge, "x", { duration: 0.18, ease: "power3.out" });
+    const badgeY = gsap.quickTo(badge, "y", { duration: 0.18, ease: "power3.out" });
+
+    let initialized = false;
+    let lastX = 0;
+    let lastY = 0;
+    let lastMoveTime = performance.now();
+    let idleTimer = 0;
+    let isViewActive = false;
+    let isHoverActive = false;
+
+    const setCursorClasses = (
+      mode: "visible" | "hidden",
+      opts?: {
+        hovering?: boolean;
+        view?: boolean;
+        text?: boolean;
+        pressed?: boolean;
+      },
+    ) => {
+      const visible = mode === "visible";
+      const all = [core, ring, badge];
+      for (const el of all) {
+        el.classList.toggle("is-visible", visible);
+        if (opts?.hovering !== undefined) el.classList.toggle("is-hovering", opts.hovering);
+        if (opts?.view !== undefined) el.classList.toggle("is-view", opts.view);
+        if (opts?.text !== undefined) el.classList.toggle("is-text", opts.text);
+        if (opts?.pressed !== undefined) el.classList.toggle("is-pressed", opts.pressed);
+      }
+    };
+
+    const resetRingVelocity = () => {
+      ringScaleX(1);
+      ringScaleY(1);
+      ringRot(0);
     };
 
     const updateHoverState = (target: EventTarget | null) => {
       const element = target instanceof Element ? target : null;
-      const isView = Boolean(element?.closest(VIEW_TARGETS));
-      const isHovering = isView || Boolean(element?.closest(HOVER_TARGETS));
 
-      cursor.classList.toggle("is-hovering", isHovering);
-      cursor.classList.toggle("is-view", isView);
-    };
+      if (!element || element.closest(EMBED_TARGETS)) {
+        isViewActive = false;
+        isHoverActive = false;
+        setCursorClasses("hidden", { hovering: false, view: false, text: false });
+        return;
+      }
 
-    const animate = () => {
-      position.x += (position.targetX - position.x) * 0.18;
-      position.y += (position.targetY - position.y) * 0.18;
+      const viewTarget = element.closest<HTMLElement>(VIEW_TARGETS);
+      const interactiveTarget = element.closest<HTMLElement>(INTERACTIVE_TARGETS);
+      const isView = Boolean(viewTarget);
+      const isHovering = isView || Boolean(interactiveTarget);
+      const isText = !isHovering && Boolean(element.closest(TEXT_TARGETS));
 
-      cursor.style.transform = `translate3d(${position.x}px, ${position.y}px, 0) translate(-50%, -50%)`;
+      isViewActive = isView;
+      isHoverActive = isHovering;
 
-      if (
-        Math.abs(position.targetX - position.x) > 0.15 ||
-        Math.abs(position.targetY - position.y) > 0.15
-      ) {
-        position.frame = window.requestAnimationFrame(animate);
-      } else {
-        position.frame = 0;
+      if (isView && labelEl) {
+        const customLabel = viewTarget?.getAttribute("data-cursor-label");
+        labelEl.textContent = customLabel || "VIEW";
+      }
+
+      setCursorClasses("visible", {
+        hovering: isHovering,
+        view: isView,
+        text: isText,
+      });
+
+      if (isHovering || isView) {
+        resetRingVelocity();
       }
     };
 
     const handlePointerMove = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
 
-      position.targetX = event.clientX;
-      position.targetY = event.clientY;
+      const x = event.clientX;
+      const y = event.clientY;
 
-      if (!position.initialized) {
-        position.x = event.clientX;
-        position.y = event.clientY;
-        position.initialized = true;
+      if (!initialized) {
+        gsap.set([core, ring, badge], { x, y });
+        lastX = x;
+        lastY = y;
+        initialized = true;
+      } else {
+        coreX(x);
+        coreY(y);
+        ringX(x);
+        ringY(y);
+        badgeX(x);
+        badgeY(y);
+
+        // Subtle velocity-driven squeeze on trailing reticle when moving freely
+        const now = performance.now();
+        const dt = Math.max(8, now - lastMoveTime);
+        const dx = x - lastX;
+        const dy = y - lastY;
+        const dist = Math.hypot(dx, dy);
+
+        if (!isViewActive && !isHoverActive && dist > 1.5) {
+          const speed = Math.min(1, dist / (dt * 1.4));
+          const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+          ringRot(angle);
+          ringScaleX(1 + speed * 0.28);
+          ringScaleY(1 - speed * 0.16);
+        }
+
+        lastX = x;
+        lastY = y;
+        lastMoveTime = now;
+
+        window.clearTimeout(idleTimer);
+        idleTimer = window.setTimeout(resetRingVelocity, 90);
       }
 
-      cursor.classList.add("is-visible");
       updateHoverState(event.target);
-
-      if (!position.frame) {
-        position.frame = window.requestAnimationFrame(animate);
-      }
     };
 
     const handlePointerOver = (event: PointerEvent) => {
@@ -93,19 +172,15 @@ export function CustomCursor() {
       if (event.pointerType !== "mouse") return;
 
       if (event.relatedTarget === null) {
-        position.initialized = false;
-
-        if (position.frame) {
-          window.cancelAnimationFrame(position.frame);
-          position.frame = 0;
-        }
-
-        cursor.classList.remove(
-          "is-visible",
-          "is-hovering",
-          "is-view",
-          "is-pressed",
-        );
+        initialized = false;
+        isViewActive = false;
+        isHoverActive = false;
+        setCursorClasses("hidden", {
+          hovering: false,
+          view: false,
+          text: false,
+          pressed: false,
+        });
         return;
       }
 
@@ -113,43 +188,92 @@ export function CustomCursor() {
     };
 
     const handlePointerDown = (event: PointerEvent) => {
-      if (event.pointerType === "mouse" && event.button === 0) {
-        cursor.classList.add("is-pressed");
+      if (event.pointerType !== "mouse" || event.button !== 0) return;
+
+      core.classList.add("is-pressed");
+      ring.classList.add("is-pressed");
+      badge.classList.add("is-pressed");
+
+      if (pulse && !isViewActive) {
+        gsap.killTweensOf(pulse);
+        gsap.fromTo(
+          pulse,
+          { scale: 0.45, opacity: 0.75 },
+          { scale: 2.1, opacity: 0, duration: 0.42, ease: "power2.out" },
+        );
       }
     };
 
-    const handlePointerUp = () => {
-      cursor.classList.remove("is-pressed");
+    const handlePointerUp = (event: PointerEvent) => {
+      core.classList.remove("is-pressed");
+      ring.classList.remove("is-pressed");
+      badge.classList.remove("is-pressed");
+      if (event.pointerType === "mouse") {
+        window.requestAnimationFrame(() => updateHoverState(event.target));
+      }
     };
 
-    window.addEventListener("pointermove", handlePointerMove, {
-      passive: true,
-    });
+    const handleWindowBlur = () => {
+      initialized = false;
+      setCursorClasses("hidden", {
+        hovering: false,
+        view: false,
+        text: false,
+        pressed: false,
+      });
+    };
+
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
     document.addEventListener("pointerover", handlePointerOver);
     document.addEventListener("pointerout", handlePointerOut);
     window.addEventListener("pointerdown", handlePointerDown);
     window.addEventListener("pointerup", handlePointerUp);
     window.addEventListener("pointercancel", handlePointerUp);
+    window.addEventListener("blur", handleWindowBlur);
 
     return () => {
+      window.clearTimeout(idleTimer);
       window.removeEventListener("pointermove", handlePointerMove);
       document.removeEventListener("pointerover", handlePointerOver);
       document.removeEventListener("pointerout", handlePointerOut);
       window.removeEventListener("pointerdown", handlePointerDown);
       window.removeEventListener("pointerup", handlePointerUp);
       window.removeEventListener("pointercancel", handlePointerUp);
-
-      if (position.frame) {
-        window.cancelAnimationFrame(position.frame);
-      }
+      window.removeEventListener("blur", handleWindowBlur);
     };
   }, []);
 
   return (
-    <div ref={cursorRef} className="custom-cursor" aria-hidden="true">
-      <span className="custom-cursor__dot" />
-      <span className="custom-cursor__ring" />
-      <span className="custom-cursor__label">VIEW</span>
-    </div>
+    <>
+      {/* Trailing precision reticle */}
+      <div
+        ref={ringRef}
+        className="custom-cursor custom-cursor--ring"
+        aria-hidden="true"
+      >
+        <span className="custom-cursor__ring" />
+        <span ref={pulseRef} className="custom-cursor__pulse" />
+      </div>
+
+      {/* Zero-lag inner pointer core */}
+      <div
+        ref={coreRef}
+        className="custom-cursor custom-cursor--core"
+        aria-hidden="true"
+      >
+        <span className="custom-cursor__dot" />
+      </div>
+
+      {/* Contextual pill badge for data-cursor-view targets */}
+      <div
+        ref={badgeRef}
+        className="custom-cursor custom-cursor--badge"
+        aria-hidden="true"
+      >
+        <span ref={labelRef} className="custom-cursor__label">
+          VIEW
+        </span>
+      </div>
+    </>
   );
 }

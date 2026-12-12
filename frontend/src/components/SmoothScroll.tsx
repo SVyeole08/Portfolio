@@ -3,8 +3,10 @@
 import "lenis/dist/lenis.css";
 import { ReactLenis, useLenis } from "lenis/react";
 import { useEffect, useRef, type ReactNode } from "react";
+import { ensureGsapRegistered, ScrollTrigger } from "../lib/gsap";
 import { CustomCursor } from "./CustomCursor";
 import { CustomScrollbar } from "./CustomScrollbar";
+import { ScrollProgressBar } from "./motion/ScrollProgressBar";
 
 function ScrollController() {
   const lenis = useLenis();
@@ -23,9 +25,19 @@ function ScrollController() {
   useEffect(() => {
     if (!lenis) return;
 
+    ensureGsapRegistered();
+
+    const onLenisScroll = () => {
+      ScrollTrigger.update();
+    };
+    const unsubscribeScroll = lenis.on("scroll", onLenisScroll);
+
     const syncLoader = () => {
       if (document.documentElement.dataset.loading === "true") lenis.stop();
-      else lenis.start();
+      else {
+        lenis.start();
+        ScrollTrigger.refresh();
+      }
     };
     syncLoader();
 
@@ -51,7 +63,7 @@ function ScrollController() {
 
       e.preventDefault();
       const header = document.querySelector<HTMLElement>(".site-header");
-      const offset = -((header?.offsetHeight ?? 56) + 8);
+      const offset = -((header?.offsetHeight ?? 60) + 12);
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       lenis.scrollTo(section, { offset, immediate: reduceMotion });
     };
@@ -65,6 +77,7 @@ function ScrollController() {
 
     document.addEventListener("click", handleAnchorClick);
     return () => {
+      unsubscribeScroll();
       observer.disconnect();
       document.removeEventListener("click", handleAnchorClick);
       reducedMotion.removeEventListener("change", syncMotionPreference);
@@ -84,6 +97,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       }}
     >
       <ScrollController />
+      <ScrollProgressBar />
       <CustomScrollbar />
       <CustomCursor />
       {children}

@@ -1,5 +1,6 @@
 export const BOOT_LOADER_CSS = `
-html, body { background: var(--background, #0a0b0d); }
+html, body { background: var(--background, #07080a); }
+html[data-theme="light"], html[data-theme="light"] body { background: var(--background, #f6f7f3); }
 html.is-booting, html.is-booting body { overflow: hidden !important; height: 100%; }
 #boot-loader {
   position: fixed;
@@ -11,13 +12,17 @@ html.is-booting, html.is-booting body { overflow: hidden !important; height: 100
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: var(--background, #0a0b0d);
-  color: var(--foreground, #f4f5f2);
+  background: var(--background, #07080a);
+  color: var(--foreground, #f3f4ef);
   padding: 0 20px;
   opacity: 1;
-  transition: opacity 280ms linear;
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-#boot-loader.is-done { opacity: 0; pointer-events: none; }
+html[data-theme="light"] #boot-loader {
+  background: var(--background, #f6f7f3);
+  color: var(--foreground, #131914);
+}
+#boot-loader.is-done { opacity: 0; transform: translate3d(0, -8px, 0); pointer-events: none; }
 #boot-loader .boot-glow {
   position: absolute;
   left: 50%;
@@ -169,29 +174,39 @@ export const BOOT_LOADER_SCRIPT = `
       return document.readyState === "complete" && eagerImagesReady() && fontsReady && window.__portfolioHydrated === true;
     }
 
-    var decodeTimer = setInterval(function () {
-      var out = "";
-      for (var i = 0; i < text.length; i++) {
-        var character = text.charAt(i);
-        if (character === " ") out += " ";
-        else if (i < iteration) out += character;
-        else out += chars.charAt(Math.floor(Math.random() * chars.length));
-      }
-      var label = nodes().label;
-      if (label) label.textContent = out;
-      iteration += 0.5;
-      if (iteration > text.length) iteration = 0;
-    }, 45);
+    var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var decodeTimer = 0;
+
+    if (!reducedMotion) {
+      decodeTimer = window.setInterval(function () {
+        var out = "";
+        for (var i = 0; i < text.length; i++) {
+          var character = text.charAt(i);
+          if (character === " ") out += " ";
+          else if (i < iteration) out += character;
+          else out += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        var label = nodes().label;
+        if (label) label.textContent = out;
+        iteration += 0.5;
+        if (iteration > text.length) iteration = 0;
+      }, 45);
+    } else {
+      var initialLabel = nodes().label;
+      if (initialLabel) initialLabel.textContent = text;
+    }
 
     function hideLoader() {
       var current = nodes().loader;
       if (current) current.classList.add("is-done");
+      window.__portfolioBootComplete = true;
+      window.dispatchEvent(new Event("portfolio-boot-complete"));
       setTimeout(function () {
         var node = nodes().loader;
         if (node) node.remove();
         root.classList.remove("is-booting");
         delete root.dataset.loading;
-      }, 280);
+      }, reducedMotion ? 20 : 320);
     }
 
     function dismiss() {
