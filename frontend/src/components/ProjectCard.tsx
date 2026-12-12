@@ -58,7 +58,12 @@ export function ProjectCard({
   return (
     <article
       ref={cardRef}
-      onMouseEnter={() => setActive(true)}
+      onMouseEnter={() => {
+        setActive(true);
+        window.dispatchEvent(
+          new CustomEvent("cursor-preview-warm", { detail: project.demo }),
+        );
+      }}
       onMouseLeave={() => setActive(false)}
       onFocusCapture={() => setActive(true)}
       onBlurCapture={() => setActive(false)}
@@ -100,8 +105,9 @@ export function ProjectCard({
           href={project.demo}
           target="_blank"
           rel="noreferrer"
-          data-cursor-view
-          data-cursor-label="LIVE"
+          data-cursor-preview={project.demo}
+          data-cursor-title={project.title}
+          data-cursor-eyebrow={project.eyebrow}
           className="inline-flex min-h-10 items-center rounded-full bg-[var(--accent)] px-4 py-1.5 text-xs font-semibold text-[var(--accent-ink)] transition-[filter,transform] duration-200 hover:brightness-95 active:scale-[0.98]"
         >
           <span>Live Demo</span>
