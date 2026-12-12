@@ -23,9 +23,11 @@ export const about = {
 export const education = [
   {
     title: "B.Sc. Statistics",
-    institution: "North Maharashtra University (KBCNMU)",
+    institution:
+      "Nanasaheb Y. N. Chavan Arts, Science and Commerce College, Chalisgaon, Maharashtra",
+    affiliation:
+      "Undergraduate affiliated to Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon.",
     period: "2026 - 2029",
-    description: "Forming an understanding of statistics, probability, mathematics and data.",
   },
 ];
 

@@ -59,48 +59,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="education-heading">
-        <div className={sectionGrid}>
-          <SectionReveal>
-            <h2 id="education-heading" className="eyebrow">
-              02 / Education
-            </h2>
-          </SectionReveal>
-
-          <SectionReveal>
-            <div className="border-y border-[var(--line-soft)] py-6">
-              {education.map((item) => (
-                <div
-                  key={item.title}
-                  className="grid gap-2 sm:grid-cols-[1fr_auto] sm:items-start sm:gap-6"
-                >
-                  <div className="min-w-0">
-                    <h3 className="text-balance text-xl font-semibold text-[var(--foreground)] sm:text-2xl">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm text-[var(--muted)]">
-                      {item.institution}
-                    </p>
-                    <p className="mt-4 max-w-2xl text-pretty text-sm leading-6 text-[var(--muted)]">
-                      {item.description}
-                    </p>
-                  </div>
-                  <span className="order-first inline-flex w-fit rounded-[4px] border border-[var(--line-soft)] bg-[var(--surface)] px-2.5 py-1 font-mono text-xs text-[var(--accent)] sm:order-none">
-                    {item.period}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </SectionReveal>
-        </div>
-      </section>
-
       <SkillsMatrix />
 
       <section id="projects" className="section">
         <div className="container-page">
           <SectionReveal className="grid gap-4 md:grid-cols-[minmax(160px,240px)_1fr] md:gap-10 lg:gap-14">
-            <p className="eyebrow">04 / Projects</p>
+            <p className="eyebrow">03 / Projects</p>
             <div>
               <SplitTextReveal
                 as="h2"
@@ -130,7 +94,7 @@ export default function HomePage() {
       <section id="github" className="section">
         <div className="container-page">
           <SectionReveal className="grid gap-4 md:grid-cols-[minmax(160px,240px)_1fr] md:gap-10 lg:gap-14">
-            <p className="eyebrow">05 / GitHub</p>
+            <p className="eyebrow">04 / GitHub</p>
             <div>
               <SplitTextReveal
                 as="h2"
@@ -152,7 +116,7 @@ export default function HomePage() {
       <section id="learning" className="section">
         <div className={sectionGrid}>
           <SectionReveal>
-            <h2 className="eyebrow">06 / Learning now</h2>
+            <h2 className="eyebrow">05 / Learning now</h2>
           </SectionReveal>
 
           <SectionReveal
@@ -177,6 +141,42 @@ export default function HomePage() {
                 </span>
               </div>
             ))}
+          </SectionReveal>
+        </div>
+      </section>
+
+      <section id="education" className="section" aria-labelledby="education-heading">
+        <div className={sectionGrid}>
+          <SectionReveal>
+            <h2 id="education-heading" className="eyebrow">
+              06 / Education
+            </h2>
+          </SectionReveal>
+
+          <SectionReveal>
+            <div className="border-y border-[var(--line-soft)] py-6">
+              {education.map((item) => (
+                <div
+                  key={item.title}
+                  className="grid gap-2 sm:grid-cols-[1fr_auto] sm:items-start sm:gap-6"
+                >
+                  <div className="min-w-0">
+                    <h3 className="text-balance text-xl font-semibold text-[var(--foreground)] sm:text-2xl">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm text-[var(--foreground)]/90 sm:text-base">
+                      {item.institution}
+                    </p>
+                    <p className="mt-1.5 max-w-2xl text-pretty text-sm italic leading-6 text-[var(--muted)]">
+                      {item.affiliation}
+                    </p>
+                  </div>
+                  <span className="order-first inline-flex w-fit rounded-[4px] border border-[var(--line-soft)] bg-[var(--surface)] px-2.5 py-1 font-mono text-xs text-[var(--accent)] sm:order-none">
+                    {item.period}
+                  </span>
+                </div>
+              ))}
+            </div>
           </SectionReveal>
         </div>
       </section>

@@ -14,6 +14,9 @@ type SectionRevealProps = {
   staggerSelector?: string;
   delay?: number;
   y?: number;
+  duration?: number;
+  stagger?: number;
+  start?: string;
 };
 
 export function SectionReveal({
@@ -21,7 +24,10 @@ export function SectionReveal({
   className = "",
   staggerSelector,
   delay = 0,
-  y = 22,
+  y = 16,
+  duration = 0.52,
+  stagger = 0.045,
+  start = "top 94%",
 }: SectionRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -41,21 +47,21 @@ export function SectionReveal({
       gsap.from(targets, {
         y,
         opacity: 0,
-        duration: MOTION.durationBase,
+        duration,
         delay,
-        stagger: staggerSelector ? MOTION.staggerBase : 0,
+        stagger: staggerSelector ? stagger : 0,
         ease: MOTION.easeOut,
         clearProps: "transform,opacity",
         scrollTrigger: {
           trigger: el,
-          start: "top 86%",
+          start,
           once: true,
         },
       });
     }, ref);
 
     return () => ctx.revert();
-  }, [delay, staggerSelector, y]);
+  }, [delay, duration, stagger, staggerSelector, start, y]);
 
   return (
     <div ref={ref} className={className}>
@@ -63,4 +69,3 @@ export function SectionReveal({
     </div>
   );
 }
-
