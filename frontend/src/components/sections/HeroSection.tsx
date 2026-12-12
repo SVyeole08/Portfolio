@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ArrowDown, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { siteConfig } from "../../data/portfolio";
 import {
   ensureGsapRegistered,
@@ -190,9 +190,8 @@ export function HeroSection() {
         >
           <a
             href="#about"
-            className="inline-flex items-center gap-2 transition-colors hover:text-[var(--accent)]"
+            className="inline-flex items-center transition-colors hover:text-[var(--accent)]"
           >
-            <ArrowDown size={13} aria-hidden="true" />
             <span>Scroll to explore</span>
           </a>
         </div>

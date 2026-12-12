@@ -1,4 +1,3 @@
-import { ArrowUp } from "lucide-react";
 import {
   about,
   education,
@@ -191,10 +190,9 @@ export default function HomePage() {
           <span className="whitespace-nowrap">Statistics × Data × AI</span>
           <a
             href="#home"
-            className="inline-flex items-center gap-1.5 text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
+            className="inline-flex items-center text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
           >
             <span>Back to top</span>
-            <ArrowUp size={12} aria-hidden="true" />
           </a>
         </div>
       </footer>

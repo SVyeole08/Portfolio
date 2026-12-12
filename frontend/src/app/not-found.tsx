@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ArrowLeft } from "lucide-react";
 import { ThemeToggle } from "../components/ThemeToggle";
 
 export const metadata: Metadata = {
@@ -66,9 +65,8 @@ export default function NotFound() {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href="/"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-ink)] transition hover:brightness-95"
+                  className="inline-flex min-h-11 items-center rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-ink)] transition hover:brightness-95"
                 >
-                  <ArrowLeft size={15} aria-hidden="true" />
                   Back to homepage
                 </a>
               </div>

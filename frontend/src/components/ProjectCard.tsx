@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, FileText, GitBranch } from "lucide-react";
+import { FileText, GitBranch } from "lucide-react";
 import type { Project } from "../data/portfolio";
 import { gsap, prefersReducedMotion } from "../lib/gsap";
 import { ProjectShaderAccent } from "./webgl/ProjectShaderAccent";
@@ -102,10 +102,9 @@ export function ProjectCard({
           rel="noreferrer"
           data-cursor-view
           data-cursor-label="LIVE"
-          className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-1.5 text-xs font-semibold text-[var(--accent-ink)] transition-[filter,transform] duration-200 hover:brightness-95 active:scale-[0.98]"
+          className="inline-flex min-h-10 items-center rounded-full bg-[var(--accent)] px-4 py-1.5 text-xs font-semibold text-[var(--accent-ink)] transition-[filter,transform] duration-200 hover:brightness-95 active:scale-[0.98]"
         >
           <span>Live Demo</span>
-          <ArrowUpRight size={14} aria-hidden="true" />
         </a>
 
         <div className="flex items-center gap-3 pt-0.5 text-xs">

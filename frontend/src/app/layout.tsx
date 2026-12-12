@@ -95,9 +95,36 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           aria-label="Loading portfolio"
           suppressHydrationWarning
         >
-          <div className="boot-glow" />
-          <div className="boot-panel">
-            <p className="boot-kicker">Portfolio</p>
+          <div className="boot-frame">
+            <span className="boot-corner boot-corner--tl" aria-hidden="true" />
+            <span className="boot-corner boot-corner--tr" aria-hidden="true" />
+            <span className="boot-corner boot-corner--bl" aria-hidden="true" />
+            <span className="boot-corner boot-corner--br" aria-hidden="true" />
+
+            <div className="boot-header">
+              <span>Portfolio</span>
+              <span>N(μ, σ²)</span>
+            </div>
+
+            <svg
+              className="boot-curve"
+              viewBox="0 0 240 48"
+              aria-hidden="true"
+            >
+              <line className="boot-curve-axis" x1="8" y1="42" x2="232" y2="42" />
+              <path
+                className="boot-curve-guide"
+                d="M12 41 C 54 40, 76 8, 120 8 C 164 8, 186 40, 228 41"
+              />
+              <path
+                id="boot-loader-curve"
+                className="boot-curve-path"
+                pathLength={100}
+                d="M12 41 C 54 40, 76 8, 120 8 C 164 8, 186 40, 228 41"
+                suppressHydrationWarning
+              />
+            </svg>
+
             <p className="boot-name">
               <span id="boot-loader-text" suppressHydrationWarning>
                 ········· ·····
@@ -107,21 +134,25 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <p className="boot-tags">
               Statistics <span>×</span> Data <span>×</span> AI
             </p>
+
             <div className="boot-progress">
               <div className="boot-progress-row">
-                <span>Preparing experience</span>
+                <span id="boot-loader-status" suppressHydrationWarning>
+                  Initializing
+                </span>
                 <span id="boot-loader-pct" suppressHydrationWarning>
-                  00%
+                  06%
                 </span>
               </div>
               <div className="boot-track">
                 <div id="boot-loader-bar" suppressHydrationWarning />
               </div>
             </div>
+
             <div className="boot-meta">
               <span>SY / Portfolio</span>
               <span>
-                <i /> Initializing
+                <i /> Ready Check
               </span>
             </div>
           </div>
