@@ -35,15 +35,22 @@ export const skills = [
   { category: "Languages", items: ["Python", "SQL", "JavaScript"] },
   {
     category: "Data Analysis & Statistics",
-    items: ["NumPy", "pandas", "Exploratory Data Analysis (EDA)", "Statistical Modelling"],
+    items: [
+      "NumPy",
+      "pandas",
+      "Matplotlib",
+      "Seaborn",
+      "Exploratory Data Analysis (EDA)",
+      "Statistical Modelling",
+    ],
   },
   {
     category: "Machine Learning",
     items: ["scikit-learn", "Regression Algorithms", "Feature Engineering", "StandardScaler", "Model Evaluation"],
   },
   { category: "Back-End", items: ["Flask", "FastAPI", "REST APIs", "SQLAlchemy", "Pydantic"] },
-  { category: "Front-End", items: ["HTML", "CSS", "JavaScript", "React"] },
-  { category: "Databases", items: ["PostgreSQL", "SQLite"] },
+  { category: "Front-End", items: ["HTML", "CSS", "JavaScript"] },
+  { category: "Databases", items: ["PostgreSQL", "MySQL", "SQLite"] },
   { category: "Tools & Deployment", items: ["Git", "GitHub", "VS Code", "Jupyter Notebook", "Render"] },
 ];
 

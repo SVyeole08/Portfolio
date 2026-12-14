@@ -4,7 +4,7 @@ import { siteSeo } from "../lib/seo";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${siteConfig.name} — Portfolio`,
+    name: `${siteConfig.name} | Portfolio`,
     short_name: siteConfig.name,
     description: siteSeo.description,
     start_url: "/",

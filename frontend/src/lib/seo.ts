@@ -34,7 +34,7 @@ export function getXHandle(url: string): string | undefined {
 const skillKeywords = skills.flatMap((group) => group.items);
 
 export const siteSeo = {
-  title: `${siteConfig.name} — ${siteConfig.role}`,
+  title: `${siteConfig.name} | ${siteConfig.role.replace(" | ", " · ")}`,
   shortTitle: siteConfig.name,
   description: `${siteConfig.intro} Exploring Statistics, Machine Learning, FastAPI, Python, and Software Engineering.`,
   keywords: Array.from(
