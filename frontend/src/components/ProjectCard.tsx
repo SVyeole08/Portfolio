@@ -1,25 +1,25 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { FileText, GitBranch } from "lucide-react";
 import type { Project } from "../data/portfolio";
 import { gsap, prefersReducedMotion } from "../lib/gsap";
-import { ProjectShaderAccent } from "./webgl/ProjectShaderAccent";
 
 export function ProjectCard({
   project,
   index,
+  total,
 }: {
   project: Project;
   index: number;
+  total: number;
 }) {
   const cardRef = useRef<HTMLElement>(null);
-  const [active, setActive] = useState(false);
-
-  const variant = ((index - 1) % 3) as 0 | 1 | 2;
+  const glowRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const card = cardRef.current;
+    const glow = glowRef.current;
     if (!card) return;
 
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -28,16 +28,22 @@ export function ProjectCard({
     const rotX = gsap.quickTo(card, "rotationX", { duration: 0.5, ease: "power3.out" });
     const rotY = gsap.quickTo(card, "rotationY", { duration: 0.5, ease: "power3.out" });
 
-    gsap.set(card, { transformPerspective: 1100, transformOrigin: "center center" });
+    gsap.set(card, { transformPerspective: 1200, transformOrigin: "center center" });
 
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
       const rect = card.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
-      const nx = (e.clientX - rect.left) / rect.width - 0.5;
-      const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      rotY(nx * 2.2);
-      rotX(-ny * 1.8);
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+      const nx = px / rect.width - 0.5;
+      const ny = py / rect.height - 0.5;
+      rotY(nx * 2.0);
+      rotX(-ny * 1.6);
+
+      if (glow) {
+        glow.style.background = `radial-gradient(420px circle at ${px.toFixed(0)}px ${py.toFixed(0)}px, var(--accent-soft), transparent 65%)`;
+      }
     };
 
     const onLeave = () => {
@@ -58,41 +64,52 @@ export function ProjectCard({
   return (
     <article
       ref={cardRef}
+      data-project-item
+      data-flip-id={project.slug}
       onMouseEnter={() => {
-        setActive(true);
         window.dispatchEvent(
           new CustomEvent("cursor-preview-warm", { detail: project.demo }),
         );
       }}
-      onMouseLeave={() => setActive(false)}
-      onFocusCapture={() => setActive(true)}
-      onBlurCapture={() => setActive(false)}
-      className="group relative grid gap-5 border-b border-[var(--line-soft)] py-8 transition-colors duration-300 hover:border-[var(--accent-border)] sm:py-9 md:grid-cols-[72px_1fr_auto] md:items-start md:gap-8"
+      className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[10px] border border-[var(--line-soft)] bg-[var(--surface)] p-6 transition-colors duration-300 hover:border-[var(--accent-border)] sm:p-7"
     >
-      {/* Index & procedural shader strip */}
-      <div className="flex items-center justify-between gap-4 md:block">
-        <span className="font-mono text-xs tracking-widest text-[var(--subtle)] transition-colors duration-300 group-hover:text-[var(--accent)]">
-          {String(index).padStart(2, "0")}
-        </span>
-        <div className="h-7 w-24 overflow-hidden rounded-[4px] border border-[var(--line-soft)] md:mt-4 md:h-16 md:w-14">
-          <ProjectShaderAccent variant={variant} active={active} />
-        </div>
-      </div>
+      {/* Subtle pointer-tracking spotlight */}
+      <div
+        ref={glowRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+      />
 
-      <div className="min-w-0">
-        <p className="eyebrow">{project.eyebrow}</p>
-        <h3 className="mt-2.5 text-2xl font-semibold tracking-tight text-[var(--foreground)] transition-transform duration-300 ease-out group-hover:translate-x-1 sm:text-[1.7rem]">
+      {/* Precision corner registration mark */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-2.5 right-2.5 h-2.5 w-2.5 border-b border-r border-[var(--accent)]/40 transition-all duration-300 group-hover:h-3 group-hover:w-3 group-hover:border-[var(--accent)]"
+      />
+
+      {/* Top content */}
+      <div className="relative z-10 flex-1">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <p className="eyebrow">{project.eyebrow}</p>
+          <span className="rounded-[4px] border border-[var(--line-soft)] bg-[var(--background)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted)] transition-colors duration-200 group-hover:border-[var(--accent-border)] group-hover:text-[var(--accent)]">
+            {String(index).padStart(2, "0")} / {String(total).padStart(2, "0")}
+          </span>
+        </div>
+
+        <h3 className="mt-4 text-2xl font-semibold tracking-tight text-[var(--foreground)] transition-transform duration-300 ease-out group-hover:translate-x-0.5">
           {project.title}
         </h3>
-        <p className="mt-2.5 max-w-2xl text-sm leading-6 text-[var(--muted)] sm:text-[0.95rem]">
+        <p className="mt-2.5 text-sm leading-6 text-[var(--muted)]">
           {project.description}
         </p>
 
-        <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${project.title} technology stack`}>
+        <ul
+          className="mt-5 flex flex-wrap gap-1.5"
+          aria-label={`${project.title} technology stack`}
+        >
           {project.stack.map((item) => (
             <li
               key={item}
-              className="rounded-[4px] border border-[var(--line-soft)] bg-[var(--surface)] px-2.5 py-1 font-mono text-[11px] text-[var(--muted)] transition-colors duration-200 group-hover:border-[var(--line)] group-hover:text-[var(--foreground)]"
+              className="rounded-[4px] border border-[var(--line-soft)] bg-[var(--background)] px-2.5 py-1 font-mono text-[11px] text-[var(--muted)] transition-colors duration-200 group-hover:border-[var(--line)] group-hover:text-[var(--foreground)]"
             >
               {item}
             </li>
@@ -100,7 +117,8 @@ export function ProjectCard({
         </ul>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2.5 text-sm md:flex-col md:items-end md:gap-2.5">
+      {/* Bottom action bar */}
+      <div className="relative z-10 mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line-soft)] pt-5">
         <a
           href={project.demo}
           target="_blank"
@@ -108,12 +126,12 @@ export function ProjectCard({
           data-cursor-preview={project.demo}
           data-cursor-title={project.title}
           data-cursor-eyebrow={project.eyebrow}
-          className="inline-flex min-h-10 items-center rounded-full bg-[var(--accent)] px-4 py-1.5 text-xs font-semibold text-[var(--accent-ink)] transition-[filter,transform] duration-200 hover:brightness-95 active:scale-[0.98]"
+          className="inline-flex min-h-10 items-center rounded-full bg-[var(--accent)] px-4.5 py-1.5 text-xs font-semibold text-[var(--accent-ink)] transition-[filter,transform] duration-200 hover:brightness-95 active:scale-[0.98]"
         >
           <span>Live Demo</span>
         </a>
 
-        <div className="flex items-center gap-3 pt-0.5 text-xs">
+        <div className="flex items-center gap-4 text-xs">
           <a
             href={project.github}
             target="_blank"

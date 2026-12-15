@@ -1,24 +1,21 @@
 import {
   about,
   education,
-  projects,
   siteConfig,
 } from "../data/portfolio";
 import { GitHubHeatmap } from "./GitHubHeatmap";
 import { SectionReveal } from "./motion/SectionReveal";
 import { SplitTextReveal } from "./motion/SplitTextReveal";
 import { Navbar } from "./Navbar";
-import { ProjectCard } from "./ProjectCard";
 import { ContactSection } from "./sections/ContactSection";
 import { HeroSection } from "./sections/HeroSection";
+import { ProjectsSection } from "./sections/ProjectsSection";
 import { SkillsMatrix } from "./sections/SkillsMatrix";
 
 const sectionGrid =
   "container-page grid gap-6 md:grid-cols-[minmax(160px,240px)_1fr] md:gap-10 lg:gap-14";
 
 export default function HomePage() {
-  const featuredProjects = projects.filter((p) => p.featured);
-
   return (
     <main id="home">
       <a
@@ -59,35 +56,7 @@ export default function HomePage() {
 
       <SkillsMatrix />
 
-      <section id="projects" className="section">
-        <div className="container-page">
-          <SectionReveal className="grid gap-4 md:grid-cols-[minmax(160px,240px)_1fr] md:gap-10 lg:gap-14">
-            <p className="eyebrow">03 / Projects</p>
-            <div>
-              <SplitTextReveal
-                as="h2"
-                text="Notable projects."
-                className="text-3xl font-semibold tracking-tight text-[var(--foreground)] sm:text-4xl"
-              />
-              <p className="mt-2.5 max-w-2xl text-sm leading-6 text-[var(--muted)]">
-                Projects that incorporate data, modelling, development and
-                deployment.
-              </p>
-            </div>
-          </SectionReveal>
-
-          <SectionReveal
-            staggerSelector="[data-project-item]"
-            className="mt-8 border-t border-[var(--line)] sm:mt-10"
-          >
-            {featuredProjects.map((p, i) => (
-              <div key={p.slug} data-project-item>
-                <ProjectCard project={p} index={i + 1} />
-              </div>
-            ))}
-          </SectionReveal>
-        </div>
-      </section>
+      <ProjectsSection />
 
       <section id="github" className="section">
         <div className="container-page">

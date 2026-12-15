@@ -1,6 +1,7 @@
 "use client";
 
 import gsap from "gsap";
+import { Flip } from "gsap/Flip";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 
@@ -8,7 +9,7 @@ let registered = false;
 
 export function ensureGsapRegistered() {
   if (typeof window === "undefined" || registered) return;
-  gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+  gsap.registerPlugin(Flip, ScrollTrigger, ScrollToPlugin);
   ScrollTrigger.config({ ignoreMobileResize: true });
   registered = true;
 }
@@ -58,5 +59,5 @@ export function waitForBootComplete(callback: () => void): () => void {
   };
 }
 
-export { gsap, ScrollTrigger };
+export { Flip, gsap, ScrollTrigger };
 
