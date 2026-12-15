@@ -32,7 +32,7 @@ export function ContactSection() {
     <section id="contact" className="section">
       <div className="container-page grid gap-6 md:grid-cols-[minmax(160px,240px)_1fr] md:gap-10 lg:gap-14">
         <SectionReveal>
-          <p className="eyebrow">07 / Contact</p>
+          <p className="eyebrow">06 / Contact</p>
         </SectionReveal>
 
         <SectionReveal>

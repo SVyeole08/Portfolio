@@ -1,7 +1,6 @@
 import {
   about,
   education,
-  learningNow,
   projects,
   siteConfig,
 } from "../data/portfolio";
@@ -112,43 +111,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="learning" className="section">
-        <div className={sectionGrid}>
-          <SectionReveal>
-            <h2 className="eyebrow">05 / Learning now</h2>
-          </SectionReveal>
-
-          <SectionReveal
-            staggerSelector="[data-learning-row]"
-            className="divide-y divide-[var(--line-soft)] border-y border-[var(--line-soft)]"
-          >
-            {learningNow.map((item) => (
-              <div
-                key={item.label}
-                data-learning-row
-                className="group grid gap-1.5 py-4 transition-colors duration-200 hover:bg-[var(--hover-surface)] sm:grid-cols-[minmax(130px,180px)_1fr] sm:items-center sm:gap-8 sm:px-2"
-              >
-                <span className="flex items-center gap-2.5 font-display font-medium text-[var(--foreground)]">
-                  <span
-                    aria-hidden="true"
-                    className="h-1.5 w-1.5 rounded-full bg-[var(--subtle)] transition-colors group-hover:bg-[var(--accent)]"
-                  />
-                  {item.label}
-                </span>
-                <span className="text-pretty text-sm leading-6 text-[var(--muted)]">
-                  {item.detail}
-                </span>
-              </div>
-            ))}
-          </SectionReveal>
-        </div>
-      </section>
-
       <section id="education" className="section" aria-labelledby="education-heading">
         <div className={sectionGrid}>
           <SectionReveal>
             <h2 id="education-heading" className="eyebrow">
-              06 / Education
+              05 / Education
             </h2>
           </SectionReveal>
 
